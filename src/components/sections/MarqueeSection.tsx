@@ -1,101 +1,33 @@
+import { Fragment } from "react";
+import PinMark from "@/components/brand/PinMark";
 import { useLanguage } from "@/context/LanguageContext";
-import { useState } from "react";
-import sign from "@/assets/logowithoutbrand.png";
 
+/** Red ticker with the campaign lines used on diKey's own ads. */
 const MarqueeSection = () => {
   const { t } = useLanguage();
-  const [isPaused, setIsPaused] = useState(false);
+  const phrases = [t("marquee.1"), t("marquee.2"), t("marquee.3"), t("marquee.4")];
 
-  const SIGN = "__SIGN__";
-  const phrases = [
-    t("marquee.1"),
-    SIGN,
-    t("marquee.2"),
-    SIGN,
-    t("marquee.3"),
-    SIGN,
-    t("marquee.4"),
-    SIGN,
-  ];
+  // Each row holds the phrases twice so it stays wider than ultra-wide viewports.
+  const row = (
+    <div className="flex shrink-0 items-center">
+      {[...phrases, ...phrases].map((phrase, index) => (
+        <Fragment key={index}>
+          <span className="whitespace-nowrap px-7 text-xl font-extrabold tracking-tight sm:text-2xl">{phrase}</span>
+          <PinMark className="h-9 w-9 shrink-0" fill="transparent" stroke="#fff" glyph="#fff" ringless />
+        </Fragment>
+      ))}
+    </div>
+  );
 
   return (
-    <section className="py-6 sm:py-8 bg-secondary/30 border-y border-border/20 overflow-hidden">
-      <div
-        className="flex"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <div 
-          className="flex shrink-0 animate-marquee"
-          style={{ animationPlayState: isPaused ? "paused" : "running" }}
-        >
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex shrink-0 items-center">
-              {phrases.map((phrase, index) =>
-                phrase === SIGN ? (
-                  <span
-                    key={index}
-                    className="px-6 sm:px-10 font-heading whitespace-nowrap"
-                  >
-                    <img
-                      src={sign}
-                      alt="diKey symbol"
-                      className="h-14 w-auto opacity-80"
-                      loading="lazy"
-                    />
-                  </span>
-                ) : (
-                  <span
-                    key={index}
-                    className="px-6 sm:px-10 font-heading text-lg sm:text-xl md:text-2xl whitespace-nowrap text-foreground/80 font-medium"
-                  >
-                    {phrase}
-                  </span>
-                )
-              )}
-            </div>
-          ))}
-        </div>
-        <div 
-          className="flex shrink-0 animate-marquee"
-          style={{ animationPlayState: isPaused ? "paused" : "running" }}
-        >
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex shrink-0 items-center">
-              {phrases.map((phrase, index) =>
-                phrase === SIGN ? (
-                  <span
-                    key={index}
-                    className="px-6 sm:px-10 font-heading whitespace-nowrap"
-                  >
-                    <img
-                      src={sign}
-                      alt="diKey symbol"
-                      className="h-10 w-auto opacity-80"
-                      style={{
-                        filter:
-                          "invert(22%) sepia(94%) saturate(4115%) hue-rotate(353deg) brightness(88%) contrast(104%)",
-                      }}
-                      loading="lazy"
-                    />
-                  </span>
-                ) : (
-                  <span
-                    key={index}
-                    className="px-6 sm:px-10 font-heading text-lg sm:text-xl md:text-2xl whitespace-nowrap text-foreground/80 font-medium"
-                  >
-                    {phrase}
-                  </span>
-                )
-              )}
-            </div>
-          ))}
-        </div>
+    <section className="group overflow-hidden bg-primary py-5 text-primary-foreground">
+      <p className="sr-only">{phrases.join(" · ")}</p>
+      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]" aria-hidden="true">
+        {row}
+        {row}
       </div>
     </section>
   );
 };
 
 export default MarqueeSection;
-
-

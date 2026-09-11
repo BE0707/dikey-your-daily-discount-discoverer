@@ -1,203 +1,129 @@
-import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
-import dikeyLogo from "@/assets/horizontalLogoNoBG.png";
-import heroDesktop from "@/assets/hero-desktop.png";
-import heroMobile from "@/assets/hero-mobile.png";
+import { animate, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import PhoneMockup from "@/components/brand/PhoneMockup";
+import StoreBadges from "@/components/StoreBadges";
+import { partners } from "@/data/partners";
 import { useLanguage } from "@/context/LanguageContext";
+import { formatPercent } from "@/lib/format";
 
-const AnimatedCounter = ({
-  value,
-  suffix = "",
-  prefix = "",
-  isInView,
-}: {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  isInView: boolean;
-}) => {
-  const [count, setCount] = useState(0);
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Highest rate advertised in diKey's own campaign visuals (%10 … %30). */
+const MAX_RATE = 30;
+
+/** Counts up once on mount; reduced-motion users get the final number straight away. */
+const CountUp = ({ to }: { to: number }) => {
+  const reduceMotion = useReducedMotion();
+  const [value, setValue] = useState(reduceMotion ? to : 0);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (reduceMotion) {
+      setValue(to);
+      return;
+    }
+    const controls = animate(0, to, { duration: 1.4, delay: 0.5, ease, onUpdate: (v) => setValue(Math.round(v)) });
+    return () => controls.stop();
+  }, [to, reduceMotion]);
 
-    const duration = 2000;
-    const steps = 60;
-    const increment = value / steps;
-    let current = 0;
-
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= value) {
-        setCount(value);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, duration / steps);
-
-    return () => clearInterval(timer);
-  }, [value, isInView]);
-
-  return (
-    <span>
-      {prefix}
-      {count.toLocaleString()}
-      {suffix}
-    </span>
-  );
+  return <span className="tabular">{value}</span>;
 };
 
 const HeroSection = () => {
-  const { t } = useLanguage();
-  const statsRef = useRef(null);
-  const statsInView = useInView(statsRef, { once: true, margin: "-100px" });
+  const { t, language } = useLanguage();
 
+  // "Up to 30%": Turkish puts the qualifier after the number (%30'a varan), EN/DE before it.
+  const qualifier = <span className="text-base font-bold tracking-normal sm:text-lg">{t("hero.stat1.qualifier")}</span>;
+  const upTo = (
+    <span className="whitespace-nowrap">
+      {language !== "tr" && <>{qualifier} </>}
+      {formatPercent(MAX_RATE, language)}
+      {language === "tr" && qualifier}
+    </span>
+  );
+
+  // Every number here must be backed by real data; the partner count comes from the published logos.
   const stats = [
-    { value: 1200, suffix: "+", label: t("hero.stat1"), prefix: "" },
-    { value: 5000, suffix: "+", label: t("hero.stat2"), prefix: "" },
-    { value: 1, suffix: "M+", label: t("hero.stat3"), prefix: "₺" },
-    { value: 160, suffix: "+", label: t("hero.stat4"), prefix: "" },
+    { value: upTo, label: t("hero.stat1.label") },
+    { value: <><CountUp to={partners.length} />+</>, label: t("hero.stat2.label") },
+    { value: t("hero.stat3.value"), label: t("hero.stat3.label") },
   ];
 
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease },
+  });
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16">
-      <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-background" />
+    <section className="relative overflow-hidden pb-20 pt-28 sm:pt-32 lg:pb-28 lg:pt-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-40 top-10 h-[680px] w-[680px] rounded-full bg-primary/[0.08] blur-3xl" />
+        <div className="absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-paper blur-2xl" />
+      </div>
 
-      <picture className="pointer-events-none absolute inset-0">
-        <source media="(min-width: 768px)" srcSet={heroDesktop} />
-        <img
-          src={heroMobile}
-          alt=""
-          className="h-full w-full object-cover opacity-70 mix-blend-normal"
-          loading="eager"
-        />
-      </picture>
-
-      <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-background/65 to-background/75 backdrop-blur-[2px]" />
-
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:80px_80px] opacity-10" />
-
-      <div className="container-narrow mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="mb-10"
+      <div className="container-wide relative grid items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-6">
+        <div>
+          <motion.span
+            {...rise(0)}
+            className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/80 py-1.5 pl-2.5 pr-3.5 text-xs font-semibold text-foreground shadow-soft backdrop-blur"
           >
-          <motion.img 
-            src={dikeyLogo} 
-            alt="dikey" 
-            className="h-24 sm:h-28 md:h-32 mx-auto"
-            initial={{ scale: 1 }}
-            animate={{ scale: 1.5 }}
-            transition={{ duration: 3, ease: "easeInOut" }}
-          />
-          </motion.div>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 rounded-full bg-primary animate-ping-soft" />
+              <span className="relative h-2 w-2 rounded-full bg-primary" />
+            </span>
+            {t("hero.eyebrow")}
+          </motion.span>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary border border-border text-foreground text-sm font-medium mb-10 hover:bg-secondary/80 transition-colors duration-300"
-          >
-            <Sparkles size={14} className="text-primary" />
-            <span>{t("hero.badge")}</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-8"
-            style={{ lineHeight: 1.05, letterSpacing: '-0.02em' }}
-          >
-            {t("hero.title1")}{" "}
-            <span className="text-primary">{t("hero.title2")}</span>
+          <motion.h1 {...rise(0.08)} className="mt-7 text-foreground">
+            <span className="block">{t("hero.title1")}</span>
+            <span className="block text-primary">{t("hero.title2")}</span>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto mb-12"
-            style={{ lineHeight: 1.7 }}
-          >
+          <motion.p {...rise(0.16)} className="mt-7 max-w-xl text-lg text-muted-foreground sm:text-xl">
             {t("hero.subtitle")}
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <a 
-              href="https://apps.apple.com/tr/app/diKey/id6753873918?l=tr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg"
+          <motion.div {...rise(0.24)} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-5">
+            <StoreBadges size="h-12" />
+            <a
+              href="#isletmeler"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-foreground underline-offset-4 hover:underline focus-ring rounded"
             >
-              <img 
-                src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" 
-                alt="App Store'dan İndir" 
-                className="h-12 sm:h-14"
-              />
-            </a>
-            <a 
-              href="https://play.google.com/store/apps/details?id=com.dikey.discounturkey"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg"
-            >
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
-                alt="Google Play'den İndir" 
-                className="h-12 sm:h-14"
-              />
+              {t("hero.forBusiness")}
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
           </motion.div>
 
-          <motion.div
-            ref={statsRef}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="mt-24 pt-16 border-t border-border/30"
-          >
-            <div className="mb-8">
-              <h3 className="font-heading text-sm sm:text-base tracking-[0.18em] text-primary/80 font-semibold">
-                {t("stats.title")}
-              </h3>
-              <p className="text-muted-foreground mt-2">
-                {t("stats.subtitle")}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-              {stats.map((stat, index) => (
-                <motion.div 
-                  key={index} 
-                  className="text-center group"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
-                >
-                  <div className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">
-                    <AnimatedCounter
-                      value={stat.value}
-                      suffix={stat.suffix}
-                      prefix={stat.prefix}
-                      isInView={statsInView}
-                    />
-                  </div>
-                  <div className="text-sm text-muted-foreground">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          <motion.dl {...rise(0.32)} className="mt-14 grid max-w-xl grid-cols-3 border-t border-border pt-6">
+            {stats.map((stat, index) => (
+              <div key={index} className="flex flex-col-reverse border-l border-border px-3 first:border-l-0 first:pl-0 sm:px-5">
+                <dt className="mt-1.5 text-xs leading-snug text-muted-foreground sm:text-sm">{stat.label}</dt>
+                <dd className="text-2xl font-extrabold tracking-tight text-foreground sm:text-[2rem] sm:leading-none">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40, rotate: 2 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease }}
+          className="relative flex justify-center"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            {[380, 540, 700].map((size) => (
+              <span
+                key={size}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/10"
+                style={{ width: size, height: size }}
+              />
+            ))}
+          </div>
+          <PhoneMockup />
+        </motion.div>
       </div>
     </section>
   );

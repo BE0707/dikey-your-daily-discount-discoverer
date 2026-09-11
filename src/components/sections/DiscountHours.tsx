@@ -1,149 +1,262 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Clock, Wallet, MapPin, Timer } from "lucide-react";
-import logoAntalyaPet from "@/assets/PartnerLogos/AntalyaPet.png";
-import logoTherabliss from "@/assets/PartnerLogos/therabliss.png";
-import logoUnderstone from "@/assets/PartnerLogos/Understone.png";
-import logoPusula from "@/assets/PartnerLogos/Pusulakırtasiye.png";
-import logoMilaFlowers from "@/assets/PartnerLogos/Milaflowers.png";
-import logoBemilyFamily from "@/assets/PartnerLogos/BemilyFamily.png";
+import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { isDealOpen, showcaseDeals } from "@/data/partners";
 import { useLanguage } from "@/context/LanguageContext";
+import { useIstanbulMinutes } from "@/hooks/use-istanbul-minutes";
+import { formatClock, formatPercent } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+const DAY_START = 8 * 60;
+const DAY_END = 24 * 60;
+const STEP = 15;
+const LAST_STOP = DAY_END - STEP;
+const TICKS = [8, 10, 12, 14, 16, 18, 20, 22, 24];
+const ease = [0.22, 1, 0.36, 1] as const;
+
+const snap = (minutes: number) => Math.min(LAST_STOP, Math.max(DAY_START, Math.round(minutes / STEP) * STEP));
+const toPercent = (minutes: number) => ((minutes - DAY_START) / (DAY_END - DAY_START)) * 100;
 
 const DiscountHours = () => {
-  const { t } = useLanguage();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t, language } = useLanguage();
+  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
 
-  const benefits = [
-    { icon: Wallet, title: t("discount.benefit1.title"), description: t("discount.benefit1.desc") },
-    { icon: MapPin, title: t("discount.benefit2.title"), description: t("discount.benefit2.desc") },
-    { icon: Timer, title: t("discount.benefit3.title"), description: t("discount.benefit3.desc") },
-  ];
+  const liveMinutes = useIstanbulMinutes();
+  const isNight = liveMinutes < DAY_START; // 00:00–07:59 is off the timeline
+  const liveTarget = isNight ? 12 * 60 : snap(liveMinutes);
 
-  const mockDeals = [
-    { name: "Bemily Family Cafe", discount: "%10", logo: logoBemilyFamily },
-    { name: "AntalyaPet Liman", discount: "%15", logo: logoAntalyaPet },
-    { name: "Therabliss SPA & Masaj", discount: "%25", logo: logoTherabliss },
-    { name: "Understone coffe Konyaaltı", discount: "%10", logo: logoUnderstone },
-    { name: "Pusula Kırtasiye Kültür", discount: "%25", logo: logoPusula },
-    { name: "Antalya Mila flowers", discount: "%10", logo: logoMilaFlowers },
-  ];
+  // What the playhead shows: the visitor's choice, else the intro sweep, else live Antalya time.
+  const [scrubbed, setScrubbed] = useState<number | null>(null);
+  const [intro, setIntro] = useState<number | null>(reduceMotion ? null : DAY_START);
+  const introRef = useRef<ReturnType<typeof animate> | null>(null);
+  const selected = scrubbed ?? intro ?? liveTarget;
+  const isLive = scrubbed === null && intro === null;
 
-  const getInitials = (name: string) => {
-    const parts = name.trim().split(" ").filter(Boolean);
-    return (parts[0]?.[0] ?? "").toUpperCase() + (parts[1]?.[0] ?? "").toUpperCase();
+  useEffect(() => {
+    if (!inView || intro === null) return;
+    introRef.current = animate(DAY_START, liveTarget, {
+      duration: 1.8,
+      ease,
+      onUpdate: (v) => setIntro(Math.round(v)),
+      onComplete: () => setIntro(null),
+    });
+    return () => introRef.current?.stop();
+    // The sweep runs once, when the section first comes into view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
+
+  const scrubTo = (minutes: number) => {
+    introRef.current?.stop();
+    setIntro(null);
+    setScrubbed(snap(minutes));
   };
 
+  const openDeals = showcaseDeals.filter((deal) => isDealOpen(deal, selected));
+  const playhead = toPercent(selected);
+
+  const status = isLive ? (isNight ? t("hours.night") : t("hours.live")) : t("hours.selected");
+
   return (
-    <section ref={ref} id="active-deals" className="section-padding">
-      <div className="container-narrow mx-auto">
-        <div className="relative rounded-3xl p-[2px] overflow-hidden bg-gradient-to-br from-primary/30 via-primary/10 to-transparent shadow-[0_25px_70px_-35px_rgba(239,68,68,0.45)]">
-          <div className="absolute inset-0 blur-3xl bg-gradient-to-br from-primary/15 via-primary/5 to-transparent pointer-events-none" />
-          <div className="relative rounded-[26px] bg-background/85 backdrop-blur-sm border border-primary/10 p-6 sm:p-8 lg:p-12">
-            <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+    <section ref={sectionRef} id="firsat-saatleri" className="grain overflow-hidden bg-ink py-24 text-white md:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/3 h-[520px] w-[520px] rounded-full bg-primary/25 blur-[140px]" />
+
+      <div className="container-wide relative">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease }}
           >
-            <motion.div 
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground text-sm font-medium mb-8"
-              whileHover={{ scale: 1.02 }}
-            >
-              <Clock size={14} />
-              <span>{t("discount.badge")}</span>
-            </motion.div>
-            
-            <h2 className="font-heading font-bold text-foreground mb-8">
-              {t("discount.title")}
-            </h2>
-            
-            <p className="text-muted-foreground text-lg leading-relaxed mb-10">
-              {t("discount.description")}
+            <p className="eyebrow text-primary-bright">{t("hours.eyebrow")}</p>
+            <h2 className="mt-5 max-w-2xl">{t("hours.title")}</h2>
+            <p className="mt-6 max-w-xl text-lg text-white/60">{t("hours.subtitle")}</p>
+          </motion.div>
+
+          <div className="flex flex-wrap items-end gap-x-5 gap-y-3 lg:flex-col lg:items-end lg:gap-3">
+            <p className="text-7xl font-extrabold leading-none tracking-tighter tabular sm:text-8xl" aria-live="polite">
+              {formatClock(selected)}
             </p>
-
-            <div className="space-y-4">
-              {benefits.map((benefit, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="group flex items-start gap-4 p-5 rounded-2xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300 cursor-default"
+            <div className="flex items-center gap-2 pb-2 lg:pb-0">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-white/80">
+                <span className={cn("h-2 w-2 rounded-full", isLive ? "bg-primary-bright animate-pulse" : "bg-white/40")} />
+                {status}
+              </span>
+              {!isLive && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    introRef.current?.stop();
+                    setIntro(null);
+                    setScrubbed(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink transition-transform hover:-translate-y-0.5 focus-ring focus-visible:ring-offset-ink"
                 >
-                  <motion.div 
-                    className="w-11 h-11 rounded-xl bg-background flex items-center justify-center flex-shrink-0 shadow-soft"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ type: "spring", stiffness: 400 }}
-                  >
-                    <benefit.icon className="w-5 h-5 text-foreground group-hover:text-primary transition-colors duration-300" />
-                  </motion.div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-foreground mb-1">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">{benefit.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="relative"
-          >
-            <div className="relative bg-secondary/30 rounded-3xl p-8 border border-border/30">
-              <div className="relative bg-background rounded-2xl p-6 space-y-4 shadow-soft">
-                <div className="flex items-center gap-3">
-                  <motion.div 
-                    className="w-2.5 h-2.5 rounded-full bg-primary"
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                  <span className="text-sm font-medium text-foreground">{t("discount.activeDeals")}</span>
-                </div>
-                
-                {mockDeals.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-                    whileHover={{ scale: 1.02, x: 4 }}
-                    className="bg-secondary/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 sm:justify-between transition-all duration-300 cursor-pointer hover:bg-secondary"
-                  >
-                    <div className="flex items-center gap-3 w-full sm:w-auto">
-                      {item.logo ? (
-                        <img
-                          src={item.logo}
-                          alt={`${item.name} logo`}
-                          className="w-10 h-10 rounded-lg object-contain bg-white/70 p-1 border border-border/30 shadow-soft"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-10 h-10 rounded-lg bg-secondary/60 text-foreground/80 font-semibold flex items-center justify-center border border-border/40">
-                          {getInitials(item.name)}
-                        </div>
-                      )}
-                      <p className="font-medium text-foreground">{item.name}</p>
-                    </div>
-                    <motion.div 
-                      className="bg-primary/10 text-primary px-3 py-1.5 rounded-lg font-bold text-sm self-start sm:self-auto"
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      {item.discount}
-                    </motion.div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  {t("hours.now")}
+                </button>
+              )}
             </div>
           </div>
         </div>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+          {/* Timeline */}
+          <div className="rounded-[28px] bg-white/[0.04] p-4 ring-1 ring-white/10 sm:p-6">
+            <div className="grid grid-cols-[6.75rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-x-5">
+              <ul>
+                {showcaseDeals.map((deal) => {
+                  const open = isDealOpen(deal, selected);
+                  return (
+                    <li key={deal.partner.id} className="h-14">
+                      <button
+                        type="button"
+                        onClick={() => scrubTo(deal.start + 30)}
+                        className="flex h-full w-full items-center gap-2.5 rounded-lg text-left focus-ring focus-visible:ring-offset-ink"
+                      >
+                        <img
+                          src={deal.partner.logo}
+                          alt=""
+                          className={cn(
+                            "h-9 w-9 shrink-0 rounded-lg bg-white object-contain p-0.5 transition duration-300",
+                            !open && "opacity-40 grayscale",
+                          )}
+                          loading="lazy"
+                        />
+                        <span
+                          className={cn(
+                            "min-w-0 truncate text-xs font-semibold transition-colors sm:text-sm",
+                            open ? "text-white" : "text-white/45",
+                          )}
+                        >
+                          {deal.partner.name}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div>
+                <div className="relative">
+                  {TICKS.map((hour) => (
+                    <span
+                      key={hour}
+                      aria-hidden="true"
+                      className="absolute inset-y-0 w-px bg-white/[0.07]"
+                      style={{ left: `${toPercent(hour * 60)}%` }}
+                    />
+                  ))}
+
+                  {showcaseDeals.map((deal) => {
+                    const open = isDealOpen(deal, selected);
+                    return (
+                      <div key={deal.partner.id} className="relative h-14">
+                        <div
+                          className={cn(
+                            "absolute top-1/2 flex h-8 -translate-y-1/2 items-center justify-end overflow-hidden rounded-md px-2 text-[11px] font-extrabold transition-all duration-300",
+                            open
+                              ? "bg-primary text-white shadow-[0_0_24px_-4px_hsl(var(--primary-bright)/0.7)]"
+                              : "bg-white/[0.08] text-white/35",
+                          )}
+                          style={{
+                            left: `${toPercent(deal.start)}%`,
+                            width: `${toPercent(deal.end) - toPercent(deal.start)}%`,
+                          }}
+                        >
+                          <span className="hidden sm:inline">{formatPercent(deal.rate, language)}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {/* Playhead */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-2 -top-3 z-10 w-0.5 -translate-x-1/2 bg-white"
+                    style={{ left: `${playhead}%` }}
+                  >
+                    <span className="absolute -top-1.5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-ink bg-white shadow-[0_0_0_4px_hsl(var(--primary-bright)/0.35)]" />
+                  </div>
+
+                  <input
+                    type="range"
+                    min={DAY_START}
+                    max={LAST_STOP}
+                    step={STEP}
+                    value={selected}
+                    onChange={(e) => scrubTo(Number(e.target.value))}
+                    aria-label={t("hours.slider")}
+                    aria-valuetext={formatClock(selected)}
+                    className="peer absolute inset-0 z-20 h-full w-full cursor-ew-resize appearance-none bg-transparent opacity-0"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-2 rounded-xl ring-2 ring-primary-bright/0 transition peer-focus-visible:ring-primary-bright/80"
+                  />
+                </div>
+
+                <div className="relative mt-4 h-4 text-[10px] font-semibold text-white/40 tabular sm:text-[11px]">
+                  {TICKS.map((hour, index) => (
+                    <span
+                      key={hour}
+                      className={cn(
+                        "absolute",
+                        index === 0 ? "" : index === TICKS.length - 1 ? "-translate-x-full" : "-translate-x-1/2",
+                        index % 2 === 1 && "hidden sm:inline",
+                      )}
+                      style={{ left: `${toPercent(hour * 60)}%` }}
+                    >
+                      {String(hour).padStart(2, "0")}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Deals open at the selected time */}
+          <div className="flex flex-col rounded-[28px] bg-white p-6 text-foreground shadow-lift">
+            <p className="text-sm font-semibold text-muted-foreground">{t("hours.openAt")}</p>
+            <p className="mt-1 text-2xl font-extrabold tracking-tight">
+              {openDeals.length === 0
+                ? t("hours.openNone")
+                : openDeals.length === 1
+                  ? t("hours.openCountOne")
+                  : t("hours.openCount").replace("{count}", String(openDeals.length))}
+            </p>
+
+            <ul className="mt-5 flex-1 space-y-2">
+              <AnimatePresence initial={false} mode="popLayout">
+                {openDeals.map((deal) => (
+                  <motion.li
+                    key={deal.partner.id}
+                    layout
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -16 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="flex items-center gap-3 rounded-2xl bg-paper p-2.5 pr-3"
+                  >
+                    <img src={deal.partner.logo} alt="" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-0.5" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-bold">{deal.partner.name}</p>
+                      <p className="text-xs text-muted-foreground tabular">
+                        {t("hours.ends").replace("{time}", formatClock(deal.end))}
+                      </p>
+                    </div>
+                    <span className="text-lg font-extrabold tracking-tight text-primary">{formatPercent(deal.rate, language)}</span>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+              {openDeals.length === 0 && <li className="text-sm text-muted-foreground">{t("hours.openNoneHint")}</li>}
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-6 text-xs text-white/40">{t("hours.footnote")}</p>
       </div>
     </section>
   );

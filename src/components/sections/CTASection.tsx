@@ -1,73 +1,53 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import PinMark from "@/components/brand/PinMark";
+import StoreBadges from "@/components/StoreBadges";
 import { useLanguage } from "@/context/LanguageContext";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 const CTASection = () => {
   const { t } = useLanguage();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="section-padding">
-      <div className="container-narrow mx-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="relative overflow-hidden rounded-3xl bg-foreground p-10 sm:p-14 md:p-20 text-center"
-        >
-          <div className="relative z-10">
-            <motion.h2
-              initial={{ opacity: 0, y: 25 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="font-heading font-bold text-background mb-6"
-            >
-              {t("cta.title")}
-            </motion.h2>
+    <section id="indir" className="bg-background px-3 pb-3 sm:px-4 sm:pb-4">
+      <div className="grain overflow-hidden rounded-[36px] bg-ink text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-primary/30 blur-[120px]" />
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="text-background/60 text-lg max-w-md mx-auto mb-10"
-            >
-              {t("cta.subtitle")}
-            </motion.p>
+        <div className="container-wide relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease }}
+          >
+            <h2 className="max-w-2xl text-5xl sm:text-6xl lg:text-7xl">{t("cta.title")}</h2>
+            <p className="mt-6 max-w-lg text-lg text-white/65">{t("cta.subtitle")}</p>
+            <StoreBadges className="mt-10" size="h-14" />
+          </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <a 
-                href="https://apps.apple.com/tr/app/diKey/id6753873918?l=tr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg"
-              >
-                <img 
-                  src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" 
-                  alt="App Store'dan İndir" 
-                  className="h-12 sm:h-14"
-                />
-              </a>
-              <a 
-                href="https://play.google.com/store/apps/details?id=com.dikey.discounturkey"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg"
-              >
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
-                  alt="Google Play'den İndir" 
-                  className="h-12 sm:h-14"
-                />
-              </a>
-            </motion.div>
-          </div>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotate: -8 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ type: "spring", stiffness: 120, damping: 14 }}
+            className="relative mx-auto hidden aspect-square w-full max-w-sm items-center justify-center sm:flex"
+            aria-hidden="true"
+          >
+            {[100, 76, 52].map((size) => (
+              <span
+                key={size}
+                className="absolute rounded-full border border-white/10"
+                style={{ width: `${size}%`, height: `${size}%` }}
+              />
+            ))}
+            <PinMark
+              className="relative w-1/2 drop-shadow-[0_24px_40px_hsl(var(--primary)/0.55)]"
+              fill="hsl(var(--primary))"
+              stroke="hsl(var(--primary))"
+              glyph="#fff"
+            />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,13 @@
-const CACHE_NAME = 'dikey-v1';
-const RUNTIME_CACHE = 'dikey-runtime-v1';
+// Bump these names whenever precached files change: the activate step deletes every other cache.
+const CACHE_NAME = 'dikey-v2';
+const RUNTIME_CACHE = 'dikey-runtime-v2';
 
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
-  '/favicon.png',
-  '/dikey-logo.png',
+  '/favicon.svg',
+  '/favicon.ico',
+  '/icon-192.png',
   '/manifest.json'
 ];
 
@@ -41,6 +43,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Pages: network first, so a new deploy is visible right away; the cache is only an offline fallback.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  // Everything else (hashed build assets, versioned icons): cache first.
   event.respondWith(
     caches.match(event.request)
       .then((cachedResponse) => {
@@ -62,13 +81,7 @@ self.addEventListener('fetch', (event) => {
               });
 
             return response;
-          })
-          .catch(() => {
-            if (event.request.destination === 'document') {
-              return caches.match('/index.html');
-            }
           });
       })
   );
 });
-

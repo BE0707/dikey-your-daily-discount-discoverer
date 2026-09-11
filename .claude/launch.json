@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dikey-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 8080
+    },
+    {
+      "name": "dikey-dev-running",
+      "url": "http://localhost:8080"
+    },
+    {
+      "name": "dikey-prod-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "preview", "--port", "4179", "--strictPort"],
+      "port": 4179
+    }
+  ]
+}

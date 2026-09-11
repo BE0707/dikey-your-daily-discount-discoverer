@@ -1,116 +1,111 @@
-import { Mail, Phone, MapPin } from "lucide-react";
-import dikeyLogo from "@/assets/horizontalLogoNoBG.png";
+import { Link } from "react-router-dom";
+import { Mail, MapPin, Phone } from "lucide-react";
+import logoLight from "@/assets/logo-horizontal-light.png";
+import StoreBadges from "@/components/StoreBadges";
 import { useLanguage } from "@/context/LanguageContext";
-import { motion } from "framer-motion";
+import {
+  BUSINESS_LOGIN_URL,
+  BUSINESS_REGISTER_URL,
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
+  PRIVACY_PATH,
+  TERMS_PATH,
+} from "@/lib/links";
+
+const linkClass = "text-sm text-white/60 transition-colors duration-200 hover:text-white";
 
 const Footer = () => {
   const { t } = useLanguage();
 
-  const quickLinks = [
-    { href: "#nasil-kullanilir", label: t("nav.howItWorks") },
-    { href: "#sss", label: t("nav.faq") },
-    { href: "https://www.diKey.website/Auth/Register/", label: t("nav.businessRegister"), external: true },
-    { href: "https://www.dikey.website/Account/Login/?ReturnUrl=%2F", label: t("nav.businessLogin"), external: true },
-    { href: "#gizlilik", label: t("nav.privacy") },
+  const columns = [
+    {
+      title: t("footer.explore"),
+      links: [
+        { label: t("nav.howItWorks"), href: "/#nasil-kullanilir" },
+        { label: t("nav.hours"), href: "/#firsat-saatleri" },
+        { label: t("nav.faq"), href: "/#sss" },
+      ],
+    },
+    {
+      title: t("footer.business"),
+      links: [
+        { label: t("nav.businessRegister"), href: BUSINESS_REGISTER_URL, external: true },
+        { label: t("nav.businessLogin"), href: BUSINESS_LOGIN_URL, external: true },
+      ],
+    },
+    {
+      title: t("footer.legal"),
+      links: [
+        { label: t("nav.privacy"), to: PRIVACY_PATH },
+        { label: t("nav.terms"), to: TERMS_PATH },
+      ],
+    },
   ];
 
   return (
-    <footer id="iletisim" className="bg-foreground text-background py-20">
-      <div className="container-narrow mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
-          <div className="lg:col-span-2">
-            <motion.img 
-              src={dikeyLogo} 
-              alt="dikey" 
-              className="h-[5.32rem] mb-6 brightness-0 invert"
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 400 }}
-            />
-            <p className="text-background/50 mb-8 max-w-sm leading-relaxed">
-              {t("footer.tagline")}
-            </p>
-            
-            <div className="flex flex-wrap gap-3">
-              <a 
-                href="https://apps.apple.com/tr/app/diKey/id6753873918?l=tr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-              >
-                <img 
-                  src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" 
-                  alt="App Store" 
-                  className="h-10"
-                />
-              </a>
-              <a 
-                href="https://play.google.com/store/apps/details?id=com.dikey.discounturkey"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-              >
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
-                  alt="Google Play" 
-                  className="h-10"
-                />
-              </a>
-            </div>
+    <footer id="iletisim" className="bg-ink text-white">
+      <div className="container-wide py-16 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,0.6fr))_minmax(0,1fr)]">
+          <div>
+            <Link to="/" className="inline-block rounded focus-ring focus-visible:ring-offset-ink" aria-label="diKey">
+              <img src={logoLight} alt="diKey" className="h-14 w-auto" width={683} height={365} loading="lazy" />
+            </Link>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">{t("footer.tagline")}</p>
+            <StoreBadges className="mt-6" size="h-10" />
           </div>
 
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/40">{column.title}</p>
+              <ul className="mt-5 space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    {"to" in link && link.to ? (
+                      <Link to={link.to} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        className={linkClass}
+                        target={"external" in link && link.external ? "_blank" : undefined}
+                        rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
           <div>
-            <h4 className="font-heading font-semibold text-base mb-6">{t("footer.contact")}</h4>
-            <ul className="space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/40">{t("footer.contact")}</p>
+            <ul className="mt-5 space-y-3">
               <li>
-                <a 
-                  href="mailto:info@diKey.app" 
-                  className="group flex items-center gap-3 text-background/50 hover:text-background transition-colors duration-300"
-                >
-                  <Mail className="w-4 h-4 group-hover:text-primary transition-colors duration-300" />
-                  <span className="text-sm">info@diKey.app</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className={`${linkClass} inline-flex items-center gap-2.5`}>
+                  <Mail className="h-4 w-4 text-primary-bright" />
+                  {CONTACT_EMAIL}
                 </a>
               </li>
               <li>
-                <a 
-                  href="tel:+902422437007" 
-                  className="group flex items-center gap-3 text-background/50 hover:text-background transition-colors duration-300"
-                >
-                  <Phone className="w-4 h-4 group-hover:text-primary transition-colors duration-300" />
-                  <span className="text-sm">+90 242 243 70 07</span>
+                <a href={CONTACT_PHONE_HREF} className={`${linkClass} inline-flex items-center gap-2.5`}>
+                  <Phone className="h-4 w-4 text-primary-bright" />
+                  {CONTACT_PHONE_DISPLAY}
                 </a>
               </li>
-              <li>
-                <div className="flex items-start gap-3 text-background/50">
-                  <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm">Konyaaltı / Antalya</span>
-                </div>
+              <li className="inline-flex items-center gap-2.5 text-sm text-white/60">
+                <MapPin className="h-4 w-4 text-primary-bright" />
+                {t("footer.location")}
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-heading font-semibold text-base mb-6">{t("footer.quickLinks")}</h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a 
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    className="text-sm text-background/50 hover:text-background transition-colors duration-300 hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-background/10 text-center">
-          <p className="text-background/40 text-sm">
-            {t("footer.copyright")}
-          </p>
+        <div className="mt-16 border-t border-white/10 pt-8 text-xs text-white/40">
+          <p>{t("footer.copyright").replace("{year}", String(new Date().getFullYear()))}</p>
         </div>
       </div>
     </footer>

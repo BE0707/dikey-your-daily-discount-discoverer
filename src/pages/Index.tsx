@@ -1,203 +1,156 @@
 import { Helmet } from "react-helmet-async";
+import { useMemo } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/sections/HeroSection";
+import PartnerCarousel from "@/components/sections/PartnerCarousel";
+import HowItWorks from "@/components/sections/HowItWorks";
 import MarqueeSection from "@/components/sections/MarqueeSection";
-import WorldOfDiscounts from "@/components/sections/WorldOfDiscounts";
-import AdShowcase from "@/components/sections/AdShowcase";
 import DiscountHours from "@/components/sections/DiscountHours";
 import EveryPocket from "@/components/sections/EveryPocket";
-import CatchSection from "@/components/sections/CatchSection";
-import HowItWorks from "@/components/sections/HowItWorks";
-import Advantages from "@/components/sections/Advantages";
-import PartnerCarousel from "@/components/sections/PartnerCarousel";
-import Security from "@/components/sections/Security";
-import CTASection from "@/components/sections/CTASection";
+import AdShowcase from "@/components/sections/AdShowcase";
+import ForBusiness from "@/components/sections/ForBusiness";
 import FAQ from "@/components/sections/FAQ";
+import CTASection from "@/components/sections/CTASection";
 import Footer from "@/components/layout/Footer";
-import { useMemo } from "react";
+import { FAQ_KEYS } from "@/data/faq";
+import { APP_STORE_URL, CONTACT_EMAIL, GOOGLE_PLAY_URL, SITE_URL } from "@/lib/links";
+
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+const seoContent = {
+  tr: {
+    title: "diKey - Antalya'da Anlık İndirimler | QR ile Kasada İndirim",
+    description:
+      "Antalya'nın seçkin kafe, restoran ve işletmelerinde zamana özel anlık indirimler. QR kodunu okut, anında tasarruf et. diKey'i ücretsiz indir.",
+    keywords:
+      "antalya indirim, antalya fırsat, indirim uygulaması, QR kod indirim, diKey, konyaaltı kafe indirimi, antalya restoran fırsatları, anlık indirim",
+    ogTitle: "diKey - Antalya'da Anlık İndirimler | QR ile Kasada İndirim",
+    ogDescription:
+      "Antalya'nın seçkin kafe, restoran ve işletmelerinde zamana özel anlık indirimler. QR kodunu okut, anında tasarruf et.",
+    ogImageAlt: "diKey uygulaması: Antalya'da anlık indirimler, QR ile kasada indirim",
+    locale: "tr_TR",
+    orgDescription: "Antalya'da işletmelerin saate özel indirimlerini QR kod ile kasada sunan anlık indirim platformu.",
+  },
+  en: {
+    title: "diKey - Instant Deals in Antalya | QR Discounts at Checkout",
+    description:
+      "Time-limited instant discounts at hand-picked cafés, restaurants and venues in Antalya. Scan your QR code and save on the spot. Download diKey for free.",
+    keywords:
+      "antalya discount, antalya deals, discount app, QR code discount, diKey, konyaalti cafe deals, antalya restaurant deals, instant discount",
+    ogTitle: "diKey - Instant Deals in Antalya | QR Discounts at Checkout",
+    ogDescription:
+      "Time-limited instant discounts at hand-picked cafés, restaurants and venues in Antalya. Scan your QR code and save on the spot.",
+    ogImageAlt: "The diKey app: instant deals in Antalya, QR discounts at checkout",
+    locale: "en_US",
+    orgDescription: "An instant discount platform for Antalya: time-limited venue deals, redeemed at checkout with a QR code.",
+  },
+  de: {
+    title: "diKey - Sofortrabatte in Antalya | QR-Rabatt an der Kasse",
+    description:
+      "Zeitlich begrenzte Sofortrabatte in ausgewählten Cafés, Restaurants und Betrieben in Antalya. QR-Code scannen und sofort sparen. diKey kostenlos laden.",
+    keywords:
+      "antalya rabatt, antalya angebote, rabatt app, QR-code rabatt, diKey, konyaalti café rabatt, antalya restaurant angebote, sofortrabatt",
+    ogTitle: "diKey - Sofortrabatte in Antalya | QR-Rabatt an der Kasse",
+    ogDescription:
+      "Zeitlich begrenzte Sofortrabatte in ausgewählten Cafés, Restaurants und Betrieben in Antalya. QR-Code scannen und sofort sparen.",
+    ogImageAlt: "Die diKey-App: Sofortrabatte in Antalya, QR-Rabatt an der Kasse",
+    locale: "de_DE",
+    orgDescription: "Sofortrabatt-Plattform für Antalya: zeitlich begrenzte Angebote von Betrieben, eingelöst per QR-Code an der Kasse.",
+  },
+};
 
 const Index = () => {
   const { language, t } = useLanguage();
-  
-  const seoContent = {
-    tr: {
-      title: "diKey - Antalya'da Anlık İndirim Uygulaması | QR ile Kasada İndirim",
-      description: "Konumuna ve saate göre Antalya'daki en iyi fırsatları keşfet. Restoran, kafe ve güzellik merkezlerinde QR kod ile anında indirim kazan. Ücretsiz indir.",
-      keywords: "antalya indirim, antalya fırsat, indirim uygulaması, QR kod indirim, diKey, antalya kafe indirimleri, antalya restoran fırsatları, anlık indirim",
-      ogTitle: "diKey - Antalya'da Anlık İndirim Uygulaması",
-      ogDescription: "Antalya'daki en iyi indirim fırsatlarını keşfet. QR kod ile anında indirim kazan."
-    },
-    en: {
-      title: "diKey - Instant Discount App in Antalya | QR Code Discounts at Checkout",
-      description: "Discover the best discount opportunities in Antalya based on your location and time. Get instant discounts with QR code at restaurants, cafes and beauty centers. Download free.",
-      keywords: "antalya discount, antalya deals, discount app, QR code discount, diKey, antalya cafe discounts, antalya restaurant deals, instant discount",
-      ogTitle: "diKey - Instant Discount App in Antalya",
-      ogDescription: "Discover the best discount opportunities in Antalya. Get instant discounts with QR code."
-    },
-    de: {
-      title: "diKey - Sofortrabatt-App in Antalya | QR-Code-Rabatte an der Kasse",
-      description: "Entdecke die besten Rabattangebote in Antalya basierend auf deinem Standort und der Uhrzeit. Erhalte sofortige Rabatte mit QR-Code in Restaurants, Cafés und Beauty-Centern. Kostenlos herunterladen.",
-      keywords: "antalya rabatt, antalya angebote, rabatt app, QR-code rabatt, diKey, antalya café rabatte, antalya restaurant angebote, sofortrabatt",
-      ogTitle: "diKey - Sofortrabatt-App in Antalya",
-      ogDescription: "Entdecke die besten Rabattangebote in Antalya. Erhalte sofortige Rabatte mit QR-Code."
-    }
-  };
-
   const seo = seoContent[language];
 
   const schemaMarkup = useMemo(() => {
-    const baseUrl = "https://dikeyapp.com";
-    
-    const organizationSchema = {
+    const organization = {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "diKey",
-      "alternateName": "diKey - Her Saat Bir Fırsat",
-      "url": baseUrl,
-      "logo": `${baseUrl}/dikey-logo.png`,
-      "description": language === "tr" 
-        ? "İşletmeler ve kullanıcılar için akıllı indirim platformu"
-        : language === "en"
-        ? "Smart discount platform for businesses and users"
-        : "Intelligente Rabattplattform für Unternehmen und Nutzer",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "info@diKey.app",
-        "contactType": "customer service"
+      name: "diKey",
+      legalName: "Discounturkey İnternet Hizmetleri İletişim ve Pazarlama A.Ş.",
+      alternateName: "diKey - Her Saat Bir Fırsat",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon-512.png`,
+      description: seo.orgDescription,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Konyaaltı",
+        addressRegion: "Antalya",
+        addressCountry: "TR",
       },
-      "sameAs": [
-        "https://apps.apple.com/tr/app/diKey/id6753873918",
-        "https://play.google.com/store/apps/details?id=com.dikey.discounturkey"
-      ]
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: CONTACT_EMAIL,
+        contactType: "customer service",
+      },
+      sameAs: [APP_STORE_URL.split("?")[0], GOOGLE_PLAY_URL],
     };
 
-    const mobileAppSchema = {
+    // No aggregateRating: publish one only when it comes from real store reviews.
+    const mobileApp = {
       "@context": "https://schema.org",
       "@type": "MobileApplication",
-      "name": "diKey",
-      "applicationCategory": "ShoppingApplication",
-      "operatingSystem": ["iOS", "Android"],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "TRY"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.5",
-        "ratingCount": "1000"
-      },
-      "applicationSubCategory": "Discount & Coupon App",
-      "description": language === "tr"
-        ? "Yakınındaki en iyi indirim fırsatlarını keşfet. QR kod ile anında indirim kazan."
-        : language === "en"
-        ? "Discover the best discount opportunities near you. Get instant discounts with QR code."
-        : "Entdecke die besten Rabattangebote in deiner Nähe. Erhalte sofortige Rabatte mit QR-Code.",
-      "screenshot": `${baseUrl}/appimage.png`,
-      "softwareVersion": "1.0",
-      "downloadUrl": language === "tr"
-        ? "https://apps.apple.com/tr/app/diKey/id6753873918?l=tr"
-        : "https://play.google.com/store/apps/details?id=com.dikey.discounturkey"
+      name: "diKey",
+      applicationCategory: "ShoppingApplication",
+      operatingSystem: "iOS, Android",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
+      description: seo.ogDescription,
+      image: OG_IMAGE,
+      installUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
     };
 
-    const faqSchema = {
+    const stripTokens = (text: string) =>
+      text.replace("{privacyLink}", t("faq.privacyLinkText")).replace("{termsLink}", t("faq.termsLinkText"));
+
+    const faq = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": t("faq.q1"),
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": t("faq.a1")
-          }
-        },
-        {
-          "@type": "Question",
-          "name": t("faq.q2"),
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": t("faq.a2")
-          }
-        },
-        {
-          "@type": "Question",
-          "name": t("faq.q3"),
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": t("faq.a3")
-          }
-        }
-      ]
+      mainEntity: FAQ_KEYS.map((key) => ({
+        "@type": "Question",
+        name: t(`faq.q${key}`),
+        acceptedAnswer: { "@type": "Answer", text: stripTokens(t(`faq.a${key}`)) },
+      })),
     };
 
-    return {
-      organization: organizationSchema,
-      mobileApp: mobileAppSchema,
-      faq: faqSchema
-    };
-  }, [language, t]);
+    return [organization, mobileApp, faq];
+  }, [seo, t]);
 
   return (
     <>
+      {/* Only language-dependent tags live here; the invariant OG/Twitter tags are static in index.html */}
       <Helmet>
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
         <meta property="og:title" content={seo.ogTitle} />
         <meta property="og:description" content={seo.ogDescription} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://dikeyapp.com/dikey-logo.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:url" content="https://dikeyapp.com" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@diKeyapp" />
-        <meta name="twitter:image" content="https://dikeyapp.com/dikey-logo.png" />
-        <link rel="canonical" href="https://dikeyapp.com" />
-        <link rel="alternate" hreflang="tr" href="https://dikeyapp.com" />
-        <link rel="alternate" hreflang="en" href="https://dikeyapp.com" />
-        <link rel="alternate" hreflang="de" href="https://dikeyapp.com" />
-        <link rel="alternate" hreflang="x-default" href="https://dikeyapp.com" />
+        <meta property="og:locale" content={seo.locale} />
+        <meta property="og:image:alt" content={seo.ogImageAlt} />
+        <meta name="twitter:title" content={seo.ogTitle} />
+        <meta name="twitter:description" content={seo.ogDescription} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
       </Helmet>
-      
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schemaMarkup.organization),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schemaMarkup.mobileApp),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schemaMarkup.faq),
-        }}
-      />
 
-      <main className="min-h-screen bg-background">
-        <Navbar />
+      {schemaMarkup.map((schema) => (
+        <script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
+
+      <Navbar />
+      <main>
         <HeroSection />
+        <PartnerCarousel />
+        <HowItWorks />
         <MarqueeSection />
-        <WorldOfDiscounts />
-        <AdShowcase />
         <DiscountHours />
         <EveryPocket />
-        <CatchSection />
-        <HowItWorks />
-        <Advantages />
-        <PartnerCarousel />
-        <Security />
-        <CTASection />
+        <AdShowcase />
+        <ForBusiness />
         <FAQ />
-        <Footer />
+        <CTASection />
       </main>
+      <Footer />
     </>
   );
 };

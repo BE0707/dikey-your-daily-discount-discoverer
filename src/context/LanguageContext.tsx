@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-type Language = "tr" | "en" | "de";
+export type Language = "tr" | "en" | "de";
 
 interface LanguageContextType {
   language: Language;
@@ -11,157 +11,181 @@ interface LanguageContextType {
 const translations: Record<Language, Record<string, string>> = {
   tr: {
     // Navbar
-    "nav.howItWorks": "Nasıl kullanılır?",
+    "nav.howItWorks": "Nasıl çalışır?",
+    "nav.hours": "Fırsat saatleri",
+    "nav.business": "İşletmeler",
     "nav.faq": "SSS",
-    "nav.businessRegister": "İşletme Kayıt",
-    "nav.businessLogin": "İşletme Giriş",
-    "nav.privacy": "Gizlilik",
-    "nav.contact": "İletişim",
-    
-    // Hero Section
-    "hero.badge": "İndirimlerle Dolu Bir Dünya",
-    "hero.title1": "Her Saat",
-    "hero.title2": "Bir Fırsat",
-    "hero.subtitle": "İşletmeler ve kullanıcılar için akıllı indirim platformu. Yakınındaki en iyi fırsatları keşfet, anında kazan.",
-    "hero.stat1": "Aktif Kampanya",
-    "hero.stat2": "Mutlu Müşteri",
-    "hero.stat3": "Toplam Tasarruf",
-    "hero.stat4": "Partner İşletme",
-    
-    // World of Discounts
-    "world.title": "İndirimlerle Dolu Bir Dünya",
-    "world.description": "diKey, bulunduğun konum ve saate göre en avantajlı indirimleri anında keşfetmeni sağlayan akıllı bir fırsat platformudur. Kafe, restoran, mağaza ve daha birçok işletmedeki özel teklifleri senin için bir araya getirir; daha az ödeyerek daha fazlasını deneyimlemeni sağlar. Hemen ücretsiz indir, sana en yakın fırsatları keşfet ve indirim kazanmaya şimdi başla.",
-    "world.feature1.title": "Kolay Kullanım",
-    "world.feature1.desc": "Basit arayüz ile anında fırsatları keşfet",
-    "world.feature2.title": "Güvenli Platform",
-    "world.feature2.desc": "KVKK uyumlu, şifreli veri yönetimi",
-    "world.feature3.title": "Geniş Ağ",
-    "world.feature3.desc": "Yüzlerce partner işletme ile büyüyen ekosistem",
-    
-    // Discount Hours
-    "discount.badge": "Akıllı Zamanlama",
-    "discount.title": "Uygun İndirimli Saatler",
-    "discount.description": "diKey, \"Uygun indirimli saatler\" ile belirli zaman aralıklarında en avantajlı hizmet ve ürünleri sunar. Kullanıcılar uygulamayı açarak kendilerine en yakın işletmelerin özel fırsatlarını anında görebilir.",
-    "discount.benefit1.title": "Bütçe dostu",
-    "discount.benefit1.desc": "Cebine uygun fırsatlar",
-    "discount.benefit2.title": "Yeni mekanlar keşfetme",
-    "discount.benefit2.desc": "Yakınındaki işletmeleri bul",
-    "discount.benefit3.title": "Zamana özel fırsatlar",
-    "discount.benefit3.desc": "En avantajlı saatlerde indirim",
-    "discount.activeDeals": "Şu an aktif fırsatlar",
-    
-    // Every Pocket
+    "nav.businessRegister": "İşletme kaydı",
+    "nav.businessLogin": "İşletme girişi",
+    "nav.download": "Uygulamayı indir",
+    "nav.menu": "Menüyü aç/kapat",
+    "nav.privacy": "Gizlilik Politikası",
+    "nav.terms": "Kullanım Koşulları",
+
+    // Store badges
+    "store.appStore": "App Store'dan indir",
+    "store.googlePlay": "Google Play'den indir",
+
+    // Hero
+    "hero.eyebrow": "Antalya'nın anlık indirim uygulaması",
+    "hero.title1": "Kasada okut,",
+    "hero.title2": "anında kazan.",
+    "hero.subtitle": "Konyaaltı'ndan Lara'ya kafe, restoran ve daha fazlasında saate özel indirimler. Fırsatı seç, QR kodunu kasada okut; indirim ödemene anında yansısın.",
+    "hero.forBusiness": "İşletmeler için",
+    "hero.stat1.qualifier": "'a varan",
+    "hero.stat1.label": "saate özel indirim",
+    "hero.stat2.label": "Antalya'da anlaşmalı işletme",
+    "hero.stat3.value": "Ücretsiz",
+    "hero.stat3.label": "iOS ve Android'de",
+
+    // Phone mockup
+    "phone.label": "diKey uygulamasının etkileşimli önizlemesi",
+    "phone.location": "Konyaaltı, Antalya",
+    "phone.all": "Tümü",
+    "phone.useQr": "QR ile kullan",
+    "phone.showAtCheckout": "Kasada okut",
+    "phone.qrHint": "Ödemeden önce kasiyere göster; indirim ödemene uygulanır.",
+    "phone.scanning": "Kasada okutuluyor…",
+    "phone.scanned": "Okutuldu, indirimin hazır!",
+    "phone.applied": "İndirim uygulandı",
+    "phone.back": "Geri",
+    "phone.bubble": "Sen nerede, indirim orada!",
+    "phone.sea": "AKDENİZ",
+
+    // Categories
+    "category.cafe": "Kafe & Kahvaltı",
+    "category.restaurant": "Restoran",
+    "category.dessert": "Tatlı & Dondurma",
+    "category.spa": "Spa & Güzellik",
+    "category.fitness": "Spor",
+    "category.pet": "Evcil Dostlar",
+    "category.flowers": "Çiçek",
+    "category.stationery": "Kırtasiye",
+    "category.hotel": "Otel",
+    "category.butcher": "Kasap",
+    "category.pub": "Pub",
+
+    // Partner strip
+    "partners.title": "Antalya'da diKey'li işletmelerden bazıları",
+
+    // How it works
+    "how.eyebrow": "Nasıl çalışır?",
+    "how.title": "Üç adımda indirim.",
+    "how.subtitle": "Kupon kodu ezberlemek yok. Telefonun ve bir QR kodu yeter.",
+    "how.s1.title": "Fırsatı bul",
+    "how.s1.desc": "Uygulamayı aç; konumuna ve saate göre yakınındaki indirimleri haritada gör.",
+    "how.s2.title": "Kasada QR'ı okut",
+    "how.s2.desc": "Ödemeden önce diKey indirimini kullanacağını söyle ve QR kodunu kasada okut.",
+    "how.s3.title": "İndirim anında düşsün",
+    "how.s3.desc": "İndirim ödemene hemen uygulanır; ödemeni her zamanki gibi işletmeye yaparsın.",
+
+    // Marquee (lines from diKey's own campaign visuals)
+    "marquee.1": "Her saat bir fırsat",
+    "marquee.2": "Sen nerede, indirim orada!",
+    "marquee.3": "Fırsat saatlerini yakala",
+    "marquee.4": "Kasada okut, anında kazan",
+
+    // Deal hours timeline
+    "hours.eyebrow": "Fırsat saatleri",
+    "hours.title": "Saati kaydır, açık fırsatları gör.",
+    "hours.subtitle": "İşletmeler sakin saatlerini indirime çevirir; sen de doğru saatte doğru yerde olursun.",
+    "hours.live": "Canlı · Antalya saati",
+    "hours.night": "Antalya'da şu an gece · öğlene göz at",
+    "hours.selected": "Seçtiğin saat",
+    "hours.now": "Şimdi",
+    "hours.slider": "Saat seç",
+    "hours.openAt": "Bu saatte açık",
+    "hours.openCount": "{count} fırsat",
+    "hours.openCountOne": "1 fırsat",
+    "hours.openNone": "Açık fırsat yok",
+    "hours.openNoneHint": "Kaydırmaya devam et; gün boyu yeni fırsatlar açılıyor.",
+    "hours.ends": "Bitiş {time}",
+    "hours.footnote": "Saatler ve oranlar örnektir; güncel fırsatları uygulamada görebilirsin.",
+
+    // Categories bento
+    "pocket.eyebrow": "Kategoriler",
     "pocket.title1": "di",
     "pocket.titleK": "K",
-    "pocket.title2": "ey Her Cebe Lazım",
-    "pocket.description": "diKey; kafe, restoran, mağaza, plaj ve birçok farklı mekânda sunulan özel indirimlerle her cebin vazgeçilmezidir.",
-    "pocket.cafe": "Kafe",
-    "pocket.restaurant": "Restoran",
-    "pocket.store": "Mağaza",
-    "pocket.beach": "Plaj",
-    "pocket.more": "Ve daha fazlası",
-    "pocket.earn": "₺ Kazan & Tasarruf Et",
-    
-    // Catch Section
-    "catch.title1": "Kaçırma,",
-    "catch.title2": "diKey'i",
-    "catch.title3": "kontrol et.",
-    "catch.description": "Fırsatlar birçok sektörde geçerlidir. Ve sürekli yayılıyoruz!",
-    
-    // How It Works
-    "how.title": "Nasıl Çalışır?",
-    "how.subtitle": "Hem işletmeler hem de kullanıcılar için basit adımlarla başla",
-    "how.forBusiness": "İşletmeler için",
-    "how.forUsers": "Kullanıcılar için",
-    "how.b1.title": "Kayıt ol",
-    "how.b1.desc": "İşletmeni hızlıca kaydet",
-    "how.b2.title": "Fırsat saatlerini belirle",
-    "how.b2.desc": "İndirimli saatleri ayarla",
-    "how.b3.title": "QR okut",
-    "how.b3.desc": "Müşteri QR kodunu tara",
-    "how.b4.title": "Anında indirim sun",
-    "how.b4.desc": "Otomatik indirim uygula",
-    "how.u1.title": "Uygulamayı indir",
-    "how.u1.desc": "iOS veya Android'den indir",
-    "how.u2.title": "Fırsatını seç",
-    "how.u2.desc": "Yakınındaki fırsatları keşfet",
-    "how.u3.title": "QR kod okut",
-    "how.u3.desc": "İşletmede QR kodu göster",
-    "how.u4.title": "İndirimin tadını çıkar",
-    "how.u4.desc": "Anında tasarruf et",
-    
-    // Advantages
-    "adv.title": "Herkes İçin Avantajlar",
-    "adv.subtitle": "İşletmeler gelirlerini artırır, kullanıcılar tasarruf eder",
-    "adv.forBusiness": "İşletmeler İçin",
-    "adv.forUsers": "Kullanıcılar İçin",
-    "adv.b1.title": "Boş saatleri gelir fırsatına çevirme",
-    "adv.b1.desc": "Düşük trafikli saatlerde müşteri çekin",
-    "adv.b2.title": "Sadık müşteri oluşturma",
-    "adv.b2.desc": "Tekrar gelen müşterilerle büyüyün",
-    "adv.b3.title": "Anlık kampanya yönetimi",
-    "adv.b3.desc": "Fırsatları gerçek zamanlı düzenleyin",
-    "adv.u1.title": "Kaliteli işletmelerde özel fırsatlar",
-    "adv.u1.desc": "Seçkin mekanlarda indirimli deneyim",
-    "adv.u2.title": "Konuma göre indirim keşfi",
-    "adv.u2.desc": "Yakınındaki en iyi fırsatları bul",
-    "adv.u3.title": "Güvenilir indirim deneyimi",
-    "adv.u3.desc": "Onaylı ve güvenli işletmeler",
-    
-    // Partner Section
-    "partner.title": "Avantaj Zincirimiz",
-    "partner.subtitle": "Güvenilir işletmelerle büyüyen avantaj ekosistemi.",
-    
-    // Security
-    "security.title": "Güvenlik ve Altyapı",
-    "security.subtitle": "Verileriniz en üst düzey güvenlik standartlarıyla korunur",
-    "security.f1.title": "KVKK uyumlu veri yönetimi",
-    "security.f1.desc": "Tüm verileriniz yasal düzenlemelere uygun şekilde işlenir",
-    "security.f2.title": "Şifrelenmiş bilgiler",
-    "security.f2.desc": "End-to-end şifreleme ile maksimum güvenlik",
-    "security.f3.title": "Yüksek performanslı sunucular",
-    "security.f3.desc": "Kesintisiz hizmet için enterprise altyapı",
-    "security.badge1": "SSL Sertifikalı",
-    "security.badge2": "KVKK Uyumlu",
-    "security.badge3": "256-bit Şifreleme",
-    "security.badge4": "99.9% Uptime",
-    
-    // Statistics
-    "stats.title": "Rakamlarla diKey",
-    "stats.subtitle": "Güven ve başarının somut göstergeleri",
-    
-    // CTA
-    "cta.title": "Fırsatı Kaçırma",
-    "cta.subtitle": "Size en yakın fırsatlar, sürpriz özel indirimler",
-    
-    // FAQ
-    "faq.title": "Sıkça Sorulan Sorular",
-    "faq.subtitle": "Merak ettiğiniz her şey burada",
-    "faq.q1": "diKey nedir?",
-    "faq.a1": "diKey, işletmelerin boş saatlerini değerlendirmesini ve kullanıcıların yakınlarındaki en iyi indirimleri keşfetmesini sağlayan akıllı bir indirim platformudur. Hem işletmeler hem de kullanıcılar için kazan-kazan çözümü sunar.",
-    "faq.q2": "Gizlilik ve KVKK hakkında bilgi alabilir miyim?",
-    "faq.a2": "diKey, kullanıcı gizliliğine büyük önem verir. Tüm kişisel veriler KVKK (Kişisel Verilerin Korunması Kanunu) kapsamında işlenir ve korunur. Verileriniz 256-bit şifreleme ile güvence altındadır ve üçüncü taraflarla paylaşılmaz. {privacyLink} hakkında daha fazla bilgi almak için lütfen linke tıklayın. {termsLink} için daha fazla bilgi için de bu linki ziyaret edebilirsiniz.",
-    "faq.a2.privacyLinkText": "gizlilik politikası",
-    "faq.a2.termsLinkText": "diKey Kullanım koşulları",
-    "faq.q3": "Hesabımı nasıl silebilirim?",
-    "faq.a3": "Hesabınızı silmek için uygulama içindeki Ayarlar > Hesap > Hesabı Sil seçeneğini kullanabilirsiniz. Alternatif olarak info@diKey.app adresine e-posta göndererek hesap silme talebinde bulunabilirsiniz. İşlem 48 saat içinde tamamlanır.",
-    
-    // Footer
-    "footer.tagline": "İndirimlerle dolu bir dünya. Her saat bir fırsat ile yakınındaki en iyi fırsatları keşfet.",
-    "footer.contact": "İletişim",
-    "footer.quickLinks": "Hızlı Bağlantılar",
-    "footer.copyright": "© 2025 DiscounTurkey. Tüm hakları saklıdır.",
-    
-    // Marquee
-    "marquee.1": "İndirimlerle Dolu Bir Dünya",
-    "marquee.2": "Her Saat Bir Fırsat",
-    "marquee.3": "Kaçırma, diKey'i kontrol et",
-    "marquee.4": "Her Yerde Fırsat, Her An Kazanç",
+    "pocket.title2": "ey her cebe lazım.",
+    "pocket.subtitle": "Kahvaltıdan spora, çiçekçiden kırtasiyeye: farklı ihtiyaçlar için saate özel indirimler.",
+    "pocket.imageAlt": "diKey uygulamasında işletme sayfası, QR kodu ve fırsat saatleri",
+    "pocket.imageCaption": "İşletmenin fırsat saatleri ve QR kodun tek ekranda.",
+    "pocket.more.title": "Ve fazlası.",
+    "pocket.more.desc": "Çiçekçiden otele, kırtasiyeden kasaba; diKey ağı Antalya'da büyümeye devam ediyor.",
 
-    // Ad Showcase
-    "ad.headlinePrefix": "Şehrin her köşesinde indirimler ve avantajlar cebinde. Hepsi",
-    "ad.brand": "diKey'de.",
-    
+    // Campaigns
+    "ads.eyebrow": "Kampanyalar",
+    "ads.title": "Sen nerede, indirim orada.",
+    "ads.subtitle": "Spor salonlarından spalara, petshoplardan restoranlara: şehrin dört bir yanından diKey kampanyaları.",
+    "ads.prev": "Önceki kampanya",
+    "ads.next": "Sonraki kampanya",
+    "ads.alt": "diKey kampanya görseli",
+
+    // For businesses (claims taken from diKey's campaign visuals)
+    "biz.eyebrow": "İşletmeler için",
+    "biz.title": "Sakin saatlerini dolu masalara çevir.",
+    "biz.subtitle": "Fırsat saatlerini sen belirle, diKey kullanıcıları seni haritada bulsun. Müşterinin QR kodunu okut, indirim anında uygulansın.",
+    "biz.p1.title": "Komisyon ve ekstra ücret yok",
+    "biz.p1.desc": "Kazancından pay alınmaz, sürpriz ücretlerle karşılaşmazsın.",
+    "biz.p2.title": "Saatleri sen yönet",
+    "biz.p2.desc": "İndirimi yalnızca istediğin saatlerde aç; boş saatleri gelire çevir.",
+    "biz.p3.title": "Kasada tek okutma",
+    "biz.p3.desc": "Müşterinin QR kodunu okut, indirim anında uygulansın.",
+    "biz.p4.title": "Binlerce kullanıcıya ulaş",
+    "biz.p4.desc": "Yakınındaki diKey kullanıcıları işletmeni haritada görür.",
+    "biz.register": "İşletmeni kaydet",
+    "biz.login": "İşletme girişi",
+    "biz.panel.title": "Fırsat saatini oluştur",
+    "biz.panel.live": "Canlı önizleme",
+    "biz.panel.rate": "İndirim oranı",
+    "biz.panel.window": "Saat aralığı",
+    "biz.panel.preview": "Kullanıcılar böyle görür",
+    "biz.panel.venue": "Senin işletmen",
+
+    // Trust (backed by the privacy policy and terms of use)
+    "trust.title": "Güvenle kullan",
+    "trust.p1.title": "KVKK'ya uygun veri işleme",
+    "trust.p1.desc": "Kişisel verilerin 6698 sayılı KVKK kapsamında işlenir.",
+    "trust.p2.title": "Ödeme diKey'den geçmez",
+    "trust.p2.desc": "Ödemeni her zamanki gibi doğrudan işletmeye yaparsın.",
+    "trust.p3.title": "Hesabını istediğin an sil",
+    "trust.p3.desc": "Uygulamada Ayarlar > Hesap > Hesabı Sil adımlarıyla ya da bize e-posta göndererek.",
+
+    // FAQ
+    "faq.eyebrow": "SSS",
+    "faq.title": "Sıkça sorulanlar",
+    "faq.subtitle": "Aradığını bulamazsan bize yaz:",
+    "faq.q1": "diKey nedir?",
+    "faq.a1": "diKey, Antalya'daki anlaşmalı işletmelerin belirli saatlerde sunduğu indirimleri tek uygulamada toplayan bir fırsat platformudur. İşletmeler sakin saatlerini değerlendirir; sen de yakınındaki fırsatları keşfedip kasada QR kodunla indirim alırsın.",
+    "faq.q2": "İndirimi kasada nasıl kullanırım?",
+    "faq.a2": "Uygulamada fırsatı seç ve ödeme yapmadan önce işletmeye diKey indirimini kullanacağını söyle. QR kodun kasada okutulduğunda indirim, fırsatın geçerli olduğu saatlerde ödemene uygulanır.",
+    "faq.q3": "diKey ücretli mi?",
+    "faq.a3": "diKey'i App Store ve Google Play'den ücretsiz indirebilirsin. diKey üzerinden ödeme alınmaz; ödemeni her zamanki gibi doğrudan işletmeye yaparsın.",
+    "faq.q4": "Gizlilik ve KVKK hakkında bilgi alabilir miyim?",
+    "faq.a4": "Kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında işlenir. Hangi verilerin hangi amaçla işlendiğini ve haklarını {privacyLink} içinde bulabilirsin. Uygulamanın kullanım şartları için {termsLink} sayfasına göz atabilirsin.",
+    "faq.privacyLinkText": "Gizlilik Politikası",
+    "faq.termsLinkText": "Kullanım Koşulları",
+    "faq.q5": "Hesabımı nasıl silebilirim?",
+    "faq.a5": "Hesabını silmek için uygulamadaki Ayarlar > Hesap > Hesabı Sil seçeneğini kullanabilirsin. Dilersen info@dikey.app adresine e-posta göndererek de hesap silme talebinde bulunabilirsin. İşlem 48 saat içinde tamamlanır.",
+
+    // CTA
+    "cta.title": "Bir sonraki kahven indirimli olsun.",
+    "cta.subtitle": "diKey'i ücretsiz indir, yakınındaki fırsat saatlerini kaçırma.",
+
+    // Footer
+    "footer.tagline": "Antalya'nın anlık indirim uygulaması. Doğru saatte, doğru yerde, daha az öde.",
+    "footer.explore": "Keşfet",
+    "footer.business": "İşletmeler",
+    "footer.legal": "Yasal",
+    "footer.contact": "İletişim",
+    "footer.location": "Konyaaltı / Antalya",
+    "footer.copyright": "© {year} DiscounTurkey İnternet Hizmetleri İletişim ve Pazarlama A.Ş. Tüm hakları saklıdır.",
+
+    // 404
+    "notFound.title": "Bu fırsat kaçmış gibi görünüyor.",
+    "notFound.desc": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Güncel fırsatlar ana sayfada.",
+    "notFound.cta": "Ana sayfaya dön",
+
     // Privacy Policy
     "privacy.title": "Gizlilik Politikası",
     "privacy.lastUpdated": "Son güncelleme: 2025",
@@ -177,156 +201,180 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navbar
     "nav.howItWorks": "How it works",
+    "nav.hours": "Deal hours",
+    "nav.business": "For businesses",
     "nav.faq": "FAQ",
-    "nav.businessRegister": "Business",
-    "nav.businessLogin": "Business Login",
-    "nav.privacy": "Privacy",
-    "nav.contact": "Contact",
-    
-    // Hero Section
-    "hero.badge": "A World Full of Discounts",
-    "hero.title1": "Every Hour",
-    "hero.title2": "An Opportunity",
-    "hero.subtitle": "Smart discount platform for businesses and users. Discover the best deals near you, win instantly.",
-    "hero.stat1": "Active Campaigns",
-    "hero.stat2": "Happy Customers",
-    "hero.stat3": "Total Savings",
-    "hero.stat4": "Partner Businesses",
-    
-    // World of Discounts
-    "world.title": "A World Full of Discounts",
-    "world.description": "diKey is a smart opportunity platform that lets you instantly discover the best discounts based on your location and time. It brings together special offers from cafes, restaurants, stores, and many other businesses so you can experience more while paying less. Download for free, find the closest deals, and start saving now.",
-    "world.feature1.title": "Easy to Use",
-    "world.feature1.desc": "Discover deals instantly with a simple interface",
-    "world.feature2.title": "Secure Platform",
-    "world.feature2.desc": "GDPR compliant, encrypted data management",
-    "world.feature3.title": "Wide Network",
-    "world.feature3.desc": "Growing ecosystem with hundreds of partner businesses",
-    
-    // Discount Hours
-    "discount.badge": "Smart Timing",
-    "discount.title": "Discounted Happy Hours",
-    "discount.description": "diKey offers the most advantageous services and products at specific time intervals with \"Discounted happy hours\". Users can instantly see special offers from the nearest businesses by opening the app.",
-    "discount.benefit1.title": "Budget-friendly",
-    "discount.benefit1.desc": "Deals that fit your pocket",
-    "discount.benefit2.title": "Discover new places",
-    "discount.benefit2.desc": "Find businesses near you",
-    "discount.benefit3.title": "Time-based deals",
-    "discount.benefit3.desc": "Discounts at the best hours",
-    "discount.activeDeals": "Currently active deals",
-    
-    // Every Pocket
+    "nav.businessRegister": "Register your business",
+    "nav.businessLogin": "Business login",
+    "nav.download": "Get the app",
+    "nav.menu": "Toggle menu",
+    "nav.privacy": "Privacy Policy",
+    "nav.terms": "Terms of Use",
+
+    // Store badges
+    "store.appStore": "Download on the App Store",
+    "store.googlePlay": "Get it on Google Play",
+
+    // Hero
+    "hero.eyebrow": "Antalya's instant discount app",
+    "hero.title1": "Scan at checkout.",
+    "hero.title2": "Save instantly.",
+    "hero.subtitle": "Time-limited deals at cafés, restaurants and more, from Konyaaltı to Lara. Pick a deal, get your QR code scanned at checkout and the discount comes off right away.",
+    "hero.forBusiness": "For businesses",
+    "hero.stat1.qualifier": "up to",
+    "hero.stat1.label": "off at set hours",
+    "hero.stat2.label": "partner venues in Antalya",
+    "hero.stat3.value": "Free",
+    "hero.stat3.label": "on iOS and Android",
+
+    // Phone mockup
+    "phone.label": "Interactive preview of the diKey app",
+    "phone.location": "Konyaaltı, Antalya",
+    "phone.all": "All",
+    "phone.useQr": "Use with QR",
+    "phone.showAtCheckout": "Scan at checkout",
+    "phone.qrHint": "Show it to the cashier before paying; the discount is applied to your bill.",
+    "phone.scanning": "Scanning at checkout…",
+    "phone.scanned": "Scanned, your discount is ready!",
+    "phone.applied": "Discount applied",
+    "phone.back": "Back",
+    "phone.bubble": "Wherever you are, there's a deal!",
+    "phone.sea": "MEDITERRANEAN",
+
+    // Categories
+    "category.cafe": "Café & breakfast",
+    "category.restaurant": "Restaurants",
+    "category.dessert": "Desserts & ice cream",
+    "category.spa": "Spa & beauty",
+    "category.fitness": "Fitness",
+    "category.pet": "Pets",
+    "category.flowers": "Flowers",
+    "category.stationery": "Stationery",
+    "category.hotel": "Hotels",
+    "category.butcher": "Butcher",
+    "category.pub": "Pub",
+
+    // Partner strip
+    "partners.title": "Some of the diKey venues in Antalya",
+
+    // How it works
+    "how.eyebrow": "How it works",
+    "how.title": "A discount in three steps.",
+    "how.subtitle": "No coupon codes to remember. Your phone and a QR code are all it takes.",
+    "how.s1.title": "Find a deal",
+    "how.s1.desc": "Open the app and see discounts near you on the map, based on your location and the time of day.",
+    "how.s2.title": "Scan the QR at checkout",
+    "how.s2.desc": "Before paying, tell the staff you're using a diKey discount and get your QR code scanned.",
+    "how.s3.title": "Save on the spot",
+    "how.s3.desc": "The discount is applied to your payment straight away. You pay the venue as usual.",
+
+    // Marquee
+    "marquee.1": "An opportunity every hour",
+    "marquee.2": "Wherever you are, there's a deal",
+    "marquee.3": "Catch the deal hours",
+    "marquee.4": "Scan at checkout, save instantly",
+
+    // Deal hours timeline
+    "hours.eyebrow": "Deal hours",
+    "hours.title": "Slide the clock, see what's on.",
+    "hours.subtitle": "Venues turn their quiet hours into discounts, so you can be in the right place at the right time.",
+    "hours.live": "Live · Antalya time",
+    "hours.night": "It's night in Antalya · try midday",
+    "hours.selected": "Your chosen time",
+    "hours.now": "Now",
+    "hours.slider": "Choose a time",
+    "hours.openAt": "Open at this time",
+    "hours.openCount": "{count} deals",
+    "hours.openCountOne": "1 deal",
+    "hours.openNone": "No open deals",
+    "hours.openNoneHint": "Keep sliding, new deals open throughout the day.",
+    "hours.ends": "Ends {time}",
+    "hours.footnote": "Hours and rates are examples; check the app for current deals.",
+
+    // Categories bento
+    "pocket.eyebrow": "Categories",
     "pocket.title1": "di",
     "pocket.titleK": "K",
-    "pocket.title2": "ey for Every Pocket",
-    "pocket.description": "diKey is essential for every pocket with special discounts offered at cafes, restaurants, stores, beaches and many different venues.",
-    "pocket.cafe": "Cafe",
-    "pocket.restaurant": "Restaurant",
-    "pocket.store": "Store",
-    "pocket.beach": "Beach",
-    "pocket.more": "And more",
-    "pocket.earn": "₺ Earn & Save",
-    
-    // Catch Section
-    "catch.title1": "Don't Miss,",
-    "catch.title2": "check",
-    "catch.title3": "diKey.",
-    "catch.description": "Opportunities exist across many sectors. And we're constantly expanding!",
-    
-    // How It Works
-    "how.title": "How It Works",
-    "how.subtitle": "Start with simple steps for both businesses and users",
-    "how.forBusiness": "For Businesses",
-    "how.forUsers": "For Users",
-    "how.b1.title": "Sign up",
-    "how.b1.desc": "Register your business quickly",
-    "how.b2.title": "Set deal hours",
-    "how.b2.desc": "Configure discounted hours",
-    "how.b3.title": "Scan QR",
-    "how.b3.desc": "Scan customer QR code",
-    "how.b4.title": "Apply discount",
-    "how.b4.desc": "Automatic discount applied",
-    "how.u1.title": "Download the app",
-    "how.u1.desc": "Download from iOS or Android",
-    "how.u2.title": "Choose your deal",
-    "how.u2.desc": "Discover deals near you",
-    "how.u3.title": "Show QR code",
-    "how.u3.desc": "Present QR at the business",
-    "how.u4.title": "Enjoy your discount",
-    "how.u4.desc": "Save instantly",
-    
-    // Advantages
-    "adv.title": "Benefits for Everyone",
-    "adv.subtitle": "Businesses increase revenue, users save money",
-    "adv.forBusiness": "For Businesses",
-    "adv.forUsers": "For Users",
-    "adv.b1.title": "Turn slow hours into revenue",
-    "adv.b1.desc": "Attract customers during low-traffic hours",
-    "adv.b2.title": "Build loyal customers",
-    "adv.b2.desc": "Grow with returning customers",
-    "adv.b3.title": "Real-time campaign management",
-    "adv.b3.desc": "Edit deals in real-time",
-    "adv.u1.title": "Exclusive deals at quality venues",
-    "adv.u1.desc": "Discounted experience at premium locations",
-    "adv.u2.title": "Location-based discovery",
-    "adv.u2.desc": "Find the best deals near you",
-    "adv.u3.title": "Trusted discount experience",
-    "adv.u3.desc": "Verified and secure businesses",
-    
-    // Partner Section
-    "partner.title": "Our Partner Network",
-    "partner.subtitle": "A growing ecosystem of trusted businesses.",
-    
-    // Security
-    "security.title": "Security & Infrastructure",
-    "security.subtitle": "Your data is protected with the highest security standards",
-    "security.f1.title": "GDPR compliant data management",
-    "security.f1.desc": "All your data is processed in compliance with regulations",
-    "security.f2.title": "Encrypted information",
-    "security.f2.desc": "Maximum security with end-to-end encryption",
-    "security.f3.title": "High-performance servers",
-    "security.f3.desc": "Enterprise infrastructure for uninterrupted service",
-    "security.badge1": "SSL Certified",
-    "security.badge2": "GDPR Compliant",
-    "security.badge3": "256-bit Encryption",
-    "security.badge4": "99.9% Uptime",
-    
-    // Statistics
-    "stats.title": "diKey in Numbers",
-    "stats.subtitle": "Concrete indicators of trust and success",
-    
-    // CTA
-    "cta.title": "Don't Miss Out",
-    "cta.subtitle": "The best deals near you, surprise special discounts",
-    
-    // FAQ
-    "faq.title": "Frequently Asked Questions",
-    "faq.subtitle": "Everything you want to know is here",
-    "faq.q1": "What is diKey?",
-    "faq.a1": "diKey is a smart discount platform that enables businesses to utilize their slow hours and users to discover the best discounts nearby. It offers a win-win solution for both businesses and users.",
-    "faq.q2": "Can I get information about privacy and GDPR?",
-    "faq.a2": "diKey places great importance on user privacy. All personal data is processed and protected under GDPR regulations. Your data is secured with 256-bit encryption and is not shared with third parties. Please click on the link to learn more about the {privacyLink}. You can also visit this link for more information about the {termsLink}.",
-    "faq.a2.privacyLinkText": "privacy policy",
-    "faq.a2.termsLinkText": "diKey Terms of Use",
-    "faq.q3": "How can I delete my account?",
-    "faq.a3": "To delete your account, you can use the Settings > Account > Delete Account option in the app. Alternatively, you can send an email to info@diKey.app to request account deletion. The process is completed within 48 hours.",
-    
-    // Footer
-    "footer.tagline": "A world full of discounts. Discover the best deals near you with an opportunity every hour.",
-    "footer.contact": "Contact",
-    "footer.quickLinks": "Quick Links",
-    "footer.copyright": "© 2025 DiscounTurkey. All rights reserved.",
-    
-    // Marquee
-    "marquee.1": "A World Full of Discounts",
-    "marquee.2": "Every Hour An Opportunity",
-    "marquee.3": "Don't miss, check diKey",
-    "marquee.4": "Opportunities Everywhere, Savings Anytime",
+    "pocket.title2": "ey fits every pocket.",
+    "pocket.subtitle": "From breakfast to the gym, from florists to stationers: time-limited discounts for every need.",
+    "pocket.imageAlt": "A venue page in the diKey app with its QR code and deal hours",
+    "pocket.imageCaption": "Every venue's deal hours and your QR code, on one screen.",
+    "pocket.more.title": "And more.",
+    "pocket.more.desc": "Florists, hotels, stationers, butchers: the diKey network keeps growing across Antalya.",
 
-    // Ad Showcase
-    "ad.headlinePrefix": "Discounts and perks across the city. All at",
-    "ad.brand": "diKey.",
-    
+    // Campaigns
+    "ads.eyebrow": "Campaigns",
+    "ads.title": "Wherever you are, there's a deal.",
+    "ads.subtitle": "From gyms to spas, pet shops to restaurants: diKey campaigns from all over the city.",
+    "ads.prev": "Previous campaign",
+    "ads.next": "Next campaign",
+    "ads.alt": "diKey campaign visual",
+
+    // For businesses
+    "biz.eyebrow": "For businesses",
+    "biz.title": "Turn quiet hours into full tables.",
+    "biz.subtitle": "Set your deal hours and let diKey users find you on the map. Scan the customer's QR code and the discount applies instantly.",
+    "biz.p1.title": "No commission, no extra fees",
+    "biz.p1.desc": "No cut of your revenue and no surprise charges.",
+    "biz.p2.title": "You control the hours",
+    "biz.p2.desc": "Switch discounts on only when you want and turn empty hours into revenue.",
+    "biz.p3.title": "One scan at checkout",
+    "biz.p3.desc": "Scan the customer's QR code and the discount applies instantly.",
+    "biz.p4.title": "Reach thousands of users",
+    "biz.p4.desc": "diKey users nearby see your venue on the map.",
+    "biz.register": "Register your business",
+    "biz.login": "Business login",
+    "biz.panel.title": "Create a deal hour",
+    "biz.panel.live": "Live preview",
+    "biz.panel.rate": "Discount",
+    "biz.panel.window": "Time window",
+    "biz.panel.preview": "What users see",
+    "biz.panel.venue": "Your venue",
+
+    // Trust
+    "trust.title": "Use it with confidence",
+    "trust.p1.title": "KVKK-compliant data processing",
+    "trust.p1.desc": "Your personal data is processed under Turkey's data protection law (KVKK, No. 6698).",
+    "trust.p2.title": "No payments through diKey",
+    "trust.p2.desc": "You pay the venue directly, just as you normally would.",
+    "trust.p3.title": "Delete your account anytime",
+    "trust.p3.desc": "In the app via Settings > Account > Delete Account, or by emailing us.",
+
+    // FAQ
+    "faq.eyebrow": "FAQ",
+    "faq.title": "Frequently asked",
+    "faq.subtitle": "Can't find what you're looking for? Write to us:",
+    "faq.q1": "What is diKey?",
+    "faq.a1": "diKey is a deals platform that brings together the time-limited discounts offered by partner venues in Antalya. Venues make the most of their quiet hours, and you discover deals nearby and get the discount at checkout with your QR code.",
+    "faq.q2": "How do I use a discount at checkout?",
+    "faq.a2": "Pick the deal in the app and tell the venue you're using a diKey discount before you pay. Once your QR code is scanned at checkout, the discount is applied to your payment during the deal's valid hours.",
+    "faq.q3": "Does diKey cost anything?",
+    "faq.a3": "You can download diKey for free from the App Store and Google Play. No payments are taken through diKey; you pay the venue directly as usual.",
+    "faq.q4": "Where can I learn about privacy and KVKK?",
+    "faq.a4": "Your personal data is processed under Turkey's Personal Data Protection Law (KVKK, No. 6698). You'll find which data is processed, why, and your rights in our {privacyLink}. For the app's terms, see the {termsLink}.",
+    "faq.privacyLinkText": "Privacy Policy",
+    "faq.termsLinkText": "Terms of Use",
+    "faq.q5": "How can I delete my account?",
+    "faq.a5": "Use Settings > Account > Delete Account in the app. You can also request deletion by emailing info@dikey.app. The process is completed within 48 hours.",
+
+    // CTA
+    "cta.title": "Make your next coffee a discounted one.",
+    "cta.subtitle": "Download diKey for free and never miss the deal hours near you.",
+
+    // Footer
+    "footer.tagline": "Antalya's instant discount app. Right place, right time, pay less.",
+    "footer.explore": "Explore",
+    "footer.business": "Businesses",
+    "footer.legal": "Legal",
+    "footer.contact": "Contact",
+    "footer.location": "Konyaaltı / Antalya",
+    "footer.copyright": "© {year} DiscounTurkey İnternet Hizmetleri İletişim ve Pazarlama A.Ş. All rights reserved.",
+
+    // 404
+    "notFound.title": "Looks like this deal has expired.",
+    "notFound.desc": "The page you're looking for may have moved or never existed. Current deals are on the home page.",
+    "notFound.cta": "Back to home",
+
     // Privacy Policy
     "privacy.title": "Privacy Policy",
     "privacy.lastUpdated": "Last updated: 2025",
@@ -341,157 +389,181 @@ const translations: Record<Language, Record<string, string>> = {
   },
   de: {
     // Navbar
-    "nav.howItWorks": "Wie es geht",
+    "nav.howItWorks": "So funktioniert's",
+    "nav.hours": "Deal-Zeiten",
+    "nav.business": "Für Betriebe",
     "nav.faq": "FAQ",
-    "nav.businessRegister": "Registrieren",
-    "nav.businessLogin": "Login",
-    "nav.privacy": "Datenschutz",
-    "nav.contact": "Kontakt",
-    
-    // Hero Section
-    "hero.badge": "Eine Welt voller Rabatte",
-    "hero.title1": "Jede Stunde",
-    "hero.title2": "eine Chance",
-    "hero.subtitle": "Die intelligente Rabattplattform für Unternehmen und Nutzer. Entdecke die besten Angebote in deiner Nähe und profitiere sofort.",
-    "hero.stat1": "Aktive Kampagnen",
-    "hero.stat2": "Zufriedene Kunden",
-    "hero.stat3": "Gesamte Ersparnis",
-    "hero.stat4": "Partnerunternehmen",
-    
-    // World of Discounts
-    "world.title": "Eine Welt voller Rabatte",
-    "world.description": "diKey ist eine intelligente Angebotsplattform, mit der du je nach Standort und Uhrzeit sofort die besten Rabatte entdecken kannst. Sie bündelt exklusive Angebote aus Cafés, Restaurants, Geschäften und vielen weiteren Betrieben. So erlebst du mehr – und zahlst weniger. Lade die App jetzt kostenlos herunter, entdecke Angebote in deiner Nähe und spare sofort.",
-    "world.feature1.title": "Einfache Nutzung",
-    "world.feature1.desc": "Entdecke Angebote sofort dank intuitiver Oberfläche",
-    "world.feature2.title": "Sichere Plattform",
-    "world.feature2.desc": "DSGVO-konforme und verschlüsselte Datenverarbeitung",
-    "world.feature3.title": "Großes Netzwerk",
-    "world.feature3.desc": "Wachsendes Ökosystem mit hunderten Partnern",
-    
-    // Discount Hours
-    "discount.badge": "Intelligente Zeitsteuerung",
-    "discount.title": "Vorteilhafte Rabattzeiten",
-    "discount.description": "Mit \"vorteilhaften Rabattzeiten\" bietet diKey zu bestimmten Zeitfenstern besonders attraktive Angebote. Nutzer sehen beim Öffnen der App sofort exklusive Angebote von Betrieben in ihrer Nähe.",
-    "discount.benefit1.title": "Budgetfreundlich",
-    "discount.benefit1.desc": "Angebote passend zu deinem Budget",
-    "discount.benefit2.title": "Neue Orte entdecken",
-    "discount.benefit2.desc": "Finde Betriebe in deiner Nähe",
-    "discount.benefit3.title": "Zeitlich begrenzte Angebote",
-    "discount.benefit3.desc": "Rabatte zu den besten Zeiten",
-    "discount.activeDeals": "Aktuell verfügbare Angebote",
-    
-    // Every Pocket
+    "nav.businessRegister": "Betrieb registrieren",
+    "nav.businessLogin": "Login für Betriebe",
+    "nav.download": "App laden",
+    "nav.menu": "Menü öffnen/schließen",
+    "nav.privacy": "Datenschutzerklärung",
+    "nav.terms": "Nutzungsbedingungen",
+
+    // Store badges
+    "store.appStore": "Im App Store laden",
+    "store.googlePlay": "Jetzt bei Google Play",
+
+    // Hero
+    "hero.eyebrow": "Antalyas Sofortrabatt-App",
+    "hero.title1": "An der Kasse scannen.",
+    "hero.title2": "Sofort sparen.",
+    "hero.subtitle": "Zeitlich begrenzte Rabatte in Cafés, Restaurants und mehr – von Konyaaltı bis Lara. Angebot wählen, QR-Code an der Kasse scannen lassen und der Rabatt wird sofort abgezogen.",
+    "hero.forBusiness": "Für Betriebe",
+    "hero.stat1.qualifier": "bis zu",
+    "hero.stat1.label": "Rabatt zu festen Zeiten",
+    "hero.stat2.label": "Partnerbetriebe in Antalya",
+    "hero.stat3.value": "Kostenlos",
+    "hero.stat3.label": "für iOS und Android",
+
+    // Phone mockup
+    "phone.label": "Interaktive Vorschau der diKey-App",
+    "phone.location": "Konyaaltı, Antalya",
+    "phone.all": "Alle",
+    "phone.useQr": "Mit QR einlösen",
+    "phone.showAtCheckout": "An der Kasse scannen",
+    "phone.qrHint": "Vor dem Bezahlen an der Kasse zeigen; der Rabatt wird auf deine Rechnung angewendet.",
+    "phone.scanning": "Wird an der Kasse gescannt …",
+    "phone.scanned": "Gescannt – dein Rabatt ist bereit!",
+    "phone.applied": "Rabatt angewendet",
+    "phone.back": "Zurück",
+    "phone.bubble": "Wo du bist, ist dein Rabatt!",
+    "phone.sea": "MITTELMEER",
+
+    // Categories
+    "category.cafe": "Café & Frühstück",
+    "category.restaurant": "Restaurants",
+    "category.dessert": "Desserts & Eis",
+    "category.spa": "Spa & Beauty",
+    "category.fitness": "Fitness",
+    "category.pet": "Haustiere",
+    "category.flowers": "Blumen",
+    "category.stationery": "Schreibwaren",
+    "category.hotel": "Hotels",
+    "category.butcher": "Metzgerei",
+    "category.pub": "Pub",
+
+    // Partner strip
+    "partners.title": "Einige diKey-Partner in Antalya",
+
+    // How it works
+    "how.eyebrow": "So funktioniert's",
+    "how.title": "Rabatt in drei Schritten.",
+    "how.subtitle": "Keine Gutscheincodes merken. Dein Handy und ein QR-Code genügen.",
+    "how.s1.title": "Angebot finden",
+    "how.s1.desc": "App öffnen und Rabatte in deiner Nähe auf der Karte sehen – passend zu Standort und Uhrzeit.",
+    "how.s2.title": "QR-Code an der Kasse scannen",
+    "how.s2.desc": "Sag vor dem Bezahlen, dass du einen diKey-Rabatt nutzt, und lass deinen QR-Code scannen.",
+    "how.s3.title": "Sofort sparen",
+    "how.s3.desc": "Der Rabatt wird direkt auf deine Zahlung angewendet. Du bezahlst wie gewohnt beim Betrieb.",
+
+    // Marquee
+    "marquee.1": "Jede Stunde eine Chance",
+    "marquee.2": "Wo du bist, ist dein Rabatt",
+    "marquee.3": "Schnapp dir die Deal-Zeiten",
+    "marquee.4": "An der Kasse scannen, sofort sparen",
+
+    // Deal hours timeline
+    "hours.eyebrow": "Deal-Zeiten",
+    "hours.title": "Uhrzeit verschieben, offene Angebote sehen.",
+    "hours.subtitle": "Betriebe machen ruhige Stunden zu Rabatten – und du bist zur richtigen Zeit am richtigen Ort.",
+    "hours.live": "Live · Ortszeit Antalya",
+    "hours.night": "In Antalya ist es Nacht · schau mittags",
+    "hours.selected": "Gewählte Uhrzeit",
+    "hours.now": "Jetzt",
+    "hours.slider": "Uhrzeit wählen",
+    "hours.openAt": "Zu dieser Zeit geöffnet",
+    "hours.openCount": "{count} Angebote",
+    "hours.openCountOne": "1 Angebot",
+    "hours.openNone": "Keine offenen Angebote",
+    "hours.openNoneHint": "Schieb weiter – über den Tag öffnen neue Angebote.",
+    "hours.ends": "Bis {time}",
+    "hours.footnote": "Zeiten und Rabatte sind Beispiele; aktuelle Angebote findest du in der App.",
+
+    // Categories bento
+    "pocket.eyebrow": "Kategorien",
     "pocket.title1": "di",
     "pocket.titleK": "K",
-    "pocket.title2": "ey für jede Tasche",
-    "pocket.description": "diKey ist unverzichtbar für jede Tasche mit speziellen Rabatten in Cafés, Restaurants, Geschäften, Stränden und vielen anderen Orten.",
-    "pocket.cafe": "Café",
-    "pocket.restaurant": "Restaurant",
-    "pocket.store": "Geschäft",
-    "pocket.beach": "Strand",
-    "pocket.more": "Und vieles mehr",
-    "pocket.earn": "€ Verdienen & Sparen",
-    
-    // Catch Section
-    "catch.title1": "Verpass nichts – ",
-    "catch.title2": "diKey",
-    "catch.title3": " entdecken",
-    "catch.description": "Angebote gibt es in vielen Branchen. Und wir wachsen ständig!",
-    
-    // How It Works
-    "how.title": "Wie funktioniert es?",
-    "how.subtitle": "Starte mit einfachen Schritten für Unternehmen und Nutzer",
-    "how.forBusiness": "Für Unternehmen",
-    "how.forUsers": "Für Nutzer",
-    "how.b1.title": "Registrieren",
-    "how.b1.desc": "Unternehmen schnell anlegen",
-    "how.b2.title": "Rabattzeiten festlegen",
-    "how.b2.desc": "Rabattzeiten konfigurieren",
-    "how.b3.title": "QR-Code scannen",
-    "how.b3.desc": "QR-Code des Kunden scannen",
-    "how.b4.title": "Rabatt automatisch anwenden",
-    "how.b4.desc": "Automatischer Rabatt wird angewendet",
-    "how.u1.title": "App herunterladen",
-    "how.u1.desc": "Von iOS oder Android herunterladen",
-    "how.u2.title": "Angebot auswählen",
-    "how.u2.desc": "Angebote in deiner Nähe entdecken",
-    "how.u3.title": "QR-Code vorzeigen",
-    "how.u3.desc": "QR-Code im Geschäft vorzeigen",
-    "how.u4.title": "Rabatt genießen",
-    "how.u4.desc": "Sofort sparen",
-    
-    // Advantages
-    "adv.title": "Vorteile für alle",
-    "adv.subtitle": "Unternehmen steigern Umsätze, Nutzer sparen Geld",
-    "adv.forBusiness": "Für Unternehmen",
-    "adv.forUsers": "Für Nutzer",
-    "adv.b1.title": "Leerlaufzeiten in Umsatz verwandeln",
-    "adv.b1.desc": "Kunden in ruhigen Stunden anlocken",
-    "adv.b2.title": "Stammkunden aufbauen",
-    "adv.b2.desc": "Mit wiederkehrenden Kunden wachsen",
-    "adv.b3.title": "Kampagnen in Echtzeit steuern",
-    "adv.b3.desc": "Angebote sofort anpassen",
-    "adv.u1.title": "Exklusive Angebote bei ausgewählten Betrieben",
-    "adv.u1.desc": "Rabattierte Erlebnisse an Premium-Standorten",
-    "adv.u2.title": "Standortbasierte Angebotsentdeckung",
-    "adv.u2.desc": "Beste Angebote in deiner Nähe finden",
-    "adv.u3.title": "Sichere und geprüfte Rabatte",
-    "adv.u3.desc": "Verifizierte und sichere Betriebe",
-    
-    // Partner Section
-    "partner.title": "Unser Partnernetzwerk",
-    "partner.subtitle": "Ein wachsendes Ökosystem vertrauenswürdiger Unternehmen.",
-    
-    // Security
-    "security.title": "Sicherheit & Infrastruktur",
-    "security.subtitle": "Deine Daten sind nach höchsten Sicherheitsstandards geschützt",
-    "security.f1.title": "DSGVO-konforme Datenverwaltung",
-    "security.f1.desc": "Alle Daten werden gesetzeskonform verarbeitet",
-    "security.f2.title": "Verschlüsselte Daten",
-    "security.f2.desc": "Maximale Sicherheit durch End-to-End-Verschlüsselung",
-    "security.f3.title": "Hochleistungsserver",
-    "security.f3.desc": "Enterprise-Infrastruktur für unterbrechungsfreien Service",
-    "security.badge1": "SSL-Zertifiziert",
-    "security.badge2": "DSGVO-konform",
-    "security.badge3": "256-Bit-Verschlüsselung",
-    "security.badge4": "99,9% Verfügbarkeit",
-    
-    // Statistics
-    "stats.title": "diKey in Zahlen",
-    "stats.subtitle": "Konkrete Kennzahlen für Vertrauen und Erfolg",
-    
-    // CTA
-    "cta.title": "Verpasse es nicht",
-    "cta.subtitle": "Die besten Angebote in deiner Nähe, überraschende Sonderrabatte",
-    
-    // FAQ
-    "faq.title": "Häufig gestellte Fragen",
-    "faq.subtitle": "Alles, was du wissen möchtest, findest du hier",
-    "faq.q1": "Was ist diKey?",
-    "faq.a1": "diKey ist eine intelligente Rabattplattform, die es Unternehmen ermöglicht, ihre ruhigen Stunden zu nutzen, und Nutzern hilft, die besten Rabatte in der Nähe zu entdecken. Sie bietet eine Win-Win-Lösung für Unternehmen und Nutzer.",
-    "faq.q2": "Kann ich Informationen über Datenschutz und DSGVO erhalten?",
-    "faq.a2": "diKey legt großen Wert auf den Datenschutz der Nutzer. Alle personenbezogenen Daten werden gemäß DSGVO-Verordnungen verarbeitet und geschützt. Deine Daten sind mit 256-Bit-Verschlüsselung gesichert und werden nicht an Dritte weitergegeben. Bitte klicke auf den Link, um mehr über die {privacyLink} zu erfahren. Du kannst auch diesen Link besuchen, um mehr über die {termsLink} zu erfahren.",
-    "faq.a2.privacyLinkText": "Datenschutzerklärung",
-    "faq.a2.termsLinkText": "diKey Nutzungsbedingungen",
-    "faq.q3": "Wie kann ich mein Konto löschen?",
-    "faq.a3": "Um dein Konto zu löschen, kannst du die Option Einstellungen > Konto > Konto löschen in der App verwenden. Alternativ kannst du eine E-Mail an info@diKey.app senden, um die Kontolöschung anzufordern. Der Vorgang wird innerhalb von 48 Stunden abgeschlossen.",
-    
-    // Footer
-    "footer.tagline": "Eine Welt voller Rabatte. Entdecke jede Stunde die besten Angebote in deiner Nähe.",
-    "footer.contact": "Kontakt",
-    "footer.quickLinks": "Schnellzugriff",
-    "footer.copyright": "© 2025 DiscounTurkey. Alle Rechte vorbehalten.",
-    
-    // Marquee
-    "marquee.1": "Eine Welt voller Rabatte",
-    "marquee.2": "Jede Stunde eine Chance",
-    "marquee.3": "Verpasse es nicht – check diKey",
-    "marquee.4": "Überall Angebote, jederzeit Gewinn",
+    "pocket.title2": "ey passt in jede Tasche.",
+    "pocket.subtitle": "Vom Frühstück bis zum Fitnessstudio, vom Blumenladen bis zum Schreibwarengeschäft: zeitlich begrenzte Rabatte für jeden Bedarf.",
+    "pocket.imageAlt": "Betriebsseite in der diKey-App mit QR-Code und Deal-Zeiten",
+    "pocket.imageCaption": "Deal-Zeiten des Betriebs und dein QR-Code auf einem Bildschirm.",
+    "pocket.more.title": "Und noch mehr.",
+    "pocket.more.desc": "Blumenläden, Hotels, Schreibwaren, Metzgereien: Das diKey-Netzwerk in Antalya wächst weiter.",
 
-    // Ad Showcase
-    "ad.headlinePrefix": "Rabatte und Vorteile in der ganzen Stadt. Alles bei",
-    "ad.brand": "diKey.",
-    
+    // Campaigns
+    "ads.eyebrow": "Kampagnen",
+    "ads.title": "Wo du bist, ist dein Rabatt.",
+    "ads.subtitle": "Von Fitnessstudios bis Spas, von Tierhandlungen bis Restaurants: diKey-Kampagnen aus der ganzen Stadt.",
+    "ads.prev": "Vorherige Kampagne",
+    "ads.next": "Nächste Kampagne",
+    "ads.alt": "diKey-Kampagnenmotiv",
+
+    // For businesses
+    "biz.eyebrow": "Für Betriebe",
+    "biz.title": "Aus ruhigen Stunden volle Tische machen.",
+    "biz.subtitle": "Lege deine Deal-Zeiten fest und lass dich von diKey-Nutzern auf der Karte finden. QR-Code des Kunden scannen – der Rabatt gilt sofort.",
+    "biz.p1.title": "Keine Provision, keine Zusatzgebühren",
+    "biz.p1.desc": "Kein Anteil an deinem Umsatz, keine versteckten Kosten.",
+    "biz.p2.title": "Du bestimmst die Zeiten",
+    "biz.p2.desc": "Rabatte nur dann aktivieren, wann du willst – und Leerlauf in Umsatz verwandeln.",
+    "biz.p3.title": "Ein Scan an der Kasse",
+    "biz.p3.desc": "QR-Code des Kunden scannen, der Rabatt gilt sofort.",
+    "biz.p4.title": "Tausende Nutzer erreichen",
+    "biz.p4.desc": "diKey-Nutzer in der Nähe sehen deinen Betrieb auf der Karte.",
+    "biz.register": "Betrieb registrieren",
+    "biz.login": "Login für Betriebe",
+    "biz.panel.title": "Deal-Zeit erstellen",
+    "biz.panel.live": "Live-Vorschau",
+    "biz.panel.rate": "Rabatt",
+    "biz.panel.window": "Zeitfenster",
+    "biz.panel.preview": "So sehen es Nutzer",
+    "biz.panel.venue": "Dein Betrieb",
+
+    // Trust
+    "trust.title": "Mit gutem Gefühl nutzen",
+    "trust.p1.title": "Datenverarbeitung nach KVKK",
+    "trust.p1.desc": "Deine personenbezogenen Daten werden nach dem türkischen Datenschutzgesetz (KVKK, Nr. 6698) verarbeitet.",
+    "trust.p2.title": "Keine Zahlungen über diKey",
+    "trust.p2.desc": "Du bezahlst wie gewohnt direkt beim Betrieb.",
+    "trust.p3.title": "Konto jederzeit löschen",
+    "trust.p3.desc": "In der App unter Einstellungen > Konto > Konto löschen oder per E-Mail an uns.",
+
+    // FAQ
+    "faq.eyebrow": "FAQ",
+    "faq.title": "Häufige Fragen",
+    "faq.subtitle": "Nichts gefunden? Schreib uns:",
+    "faq.q1": "Was ist diKey?",
+    "faq.a1": "diKey ist eine Angebotsplattform, die zeitlich begrenzte Rabatte von Partnerbetrieben in Antalya in einer App bündelt. Betriebe nutzen ihre ruhigen Stunden besser, und du entdeckst Angebote in deiner Nähe und bekommst den Rabatt an der Kasse per QR-Code.",
+    "faq.q2": "Wie löse ich einen Rabatt an der Kasse ein?",
+    "faq.a2": "Wähle das Angebot in der App und sag dem Betrieb vor dem Bezahlen, dass du einen diKey-Rabatt nutzt. Sobald dein QR-Code an der Kasse gescannt ist, wird der Rabatt während der gültigen Deal-Zeit auf deine Zahlung angewendet.",
+    "faq.q3": "Kostet diKey etwas?",
+    "faq.a3": "Du kannst diKey kostenlos im App Store und bei Google Play herunterladen. Über diKey werden keine Zahlungen abgewickelt; du bezahlst wie gewohnt direkt beim Betrieb.",
+    "faq.q4": "Wo finde ich Infos zu Datenschutz und KVKK?",
+    "faq.a4": "Deine personenbezogenen Daten werden nach dem türkischen Datenschutzgesetz (KVKK, Nr. 6698) verarbeitet. Welche Daten zu welchem Zweck verarbeitet werden und welche Rechte du hast, steht in der {privacyLink}. Die Nutzungsregeln der App findest du in den {termsLink}.",
+    "faq.privacyLinkText": "Datenschutzerklärung",
+    "faq.termsLinkText": "Nutzungsbedingungen",
+    "faq.q5": "Wie kann ich mein Konto löschen?",
+    "faq.a5": "Nutze in der App Einstellungen > Konto > Konto löschen. Alternativ kannst du die Löschung per E-Mail an info@dikey.app beantragen. Der Vorgang wird innerhalb von 48 Stunden abgeschlossen.",
+
+    // CTA
+    "cta.title": "Dein nächster Kaffee – mit Rabatt.",
+    "cta.subtitle": "Lade diKey kostenlos herunter und verpasse keine Deal-Zeit in deiner Nähe.",
+
+    // Footer
+    "footer.tagline": "Antalyas Sofortrabatt-App. Richtige Zeit, richtiger Ort, weniger zahlen.",
+    "footer.explore": "Entdecken",
+    "footer.business": "Betriebe",
+    "footer.legal": "Rechtliches",
+    "footer.contact": "Kontakt",
+    "footer.location": "Konyaaltı / Antalya",
+    "footer.copyright": "© {year} DiscounTurkey İnternet Hizmetleri İletişim ve Pazarlama A.Ş. Alle Rechte vorbehalten.",
+
+    // 404
+    "notFound.title": "Dieses Angebot ist wohl abgelaufen.",
+    "notFound.desc": "Die gesuchte Seite wurde verschoben oder existiert nicht. Aktuelle Angebote findest du auf der Startseite.",
+    "notFound.cta": "Zur Startseite",
+
     // Privacy Policy
     "privacy.title": "Datenschutzerklärung",
     "privacy.lastUpdated": "Zuletzt aktualisiert: 2025",
