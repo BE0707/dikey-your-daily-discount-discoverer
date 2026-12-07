@@ -41,7 +41,7 @@
       // then segmentCount should be 1.
       // If your app is served from https://username.github.io/,
       // then segmentCount should be 0.
-      var segmentCount = 0;
+      var segmentCount = /^\/panel(\/|$)/.test(window.location.pathname) ? 1 : 0;
 
       var l = window.location;
       l.replace(

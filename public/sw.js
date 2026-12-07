@@ -1,6 +1,6 @@
 // Bump these names whenever precached files change: the activate step deletes every other cache.
-const CACHE_NAME = 'dikey-v2';
-const RUNTIME_CACHE = 'dikey-runtime-v2';
+const CACHE_NAME = 'dikey-v3';
+const RUNTIME_CACHE = 'dikey-runtime-v3';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -40,6 +40,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (!event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
+
+  if (new URL(event.request.url).pathname.startsWith('/panel')) {
     return;
   }
 
