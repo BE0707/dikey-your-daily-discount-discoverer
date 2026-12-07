@@ -76,7 +76,8 @@ const HeroSection = () => {
           </motion.span>
 
           <motion.h1 {...rise(0.08)} className="mt-7 text-foreground">
-            <span className="block">{t("hero.title1")}</span>
+            {/* The space keeps crawlers from reading the two lines as "okut,anında" */}
+            <span className="block">{t("hero.title1")}</span>{" "}
             <span className="block text-primary">{t("hero.title2")}</span>
           </motion.h1>
 
